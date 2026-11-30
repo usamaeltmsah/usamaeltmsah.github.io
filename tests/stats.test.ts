@@ -61,6 +61,12 @@ describe('summarize', () => {
     expect(s.readingTime).toEqual([{ name: 'time-30s-home', count: 50 }]);
   });
 
+  it('names visits with no referrer or location', () => {
+    const r = summarize(input({ referrers: [{ name: '', count: 5 }], countries: [{ name: ' ', count: 2 }] }));
+    expect(r.referrers).toEqual([{ name: 'Direct or unknown', count: 5 }]);
+    expect(r.countries).toEqual([{ name: 'Unknown', count: 2 }]);
+  });
+
   it('handles a period with no traffic', () => {
     const empty = summarize(input({ total: 0, totalEvents: 0, hits: [], referrers: [], countries: [] }));
     expect(empty).toMatchObject({ visitors: 0, cvViews: 0, cvDownloads: 0, contacts: 0, sections: [], topPages: [] });

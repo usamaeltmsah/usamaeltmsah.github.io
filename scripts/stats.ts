@@ -20,11 +20,14 @@ export interface PeriodInput {
 }
 
 const TOP = 10;
+/** GoatCounter lists visits with no referrer or unknown location under an empty name. */
+const UNKNOWN = { referrers: 'Direct or unknown', countries: 'Unknown' };
 const CV_PATHS = ['/cv/', '/cv-download/'];
 
 const day = (d: Date) => d.toISOString().slice(0, 10);
 const byCount = (a: Row, b: Row) => b.count - a.count || a.name.localeCompare(b.name);
 const top = (rows: Row[], n = TOP) => rows.filter((r) => r.count > 0).sort(byCount).slice(0, n);
+const named = (rows: Row[], fallback: string) => rows.map((r) => ({ ...r, name: r.name.trim() || fallback }));
 const pct = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 1000) / 10 : 0);
 
 /** The last `days` days up to `now`, with the start rounded down to the hour as the API asks. */
@@ -58,7 +61,7 @@ export function summarize(p: PeriodInput): StatPeriod {
       .map((r) => ({ name: r.name.slice('section-'.length), count: r.count, percent: pct(r.count, home) })),
     readingTime: top(eventRows((n) => n.startsWith('time-')), 30),
     contactClicks,
-    referrers: top(p.referrers),
-    countries: top(p.countries),
+    referrers: top(named(p.referrers, UNKNOWN.referrers)),
+    countries: top(named(p.countries, UNKNOWN.countries)),
   };
 }
