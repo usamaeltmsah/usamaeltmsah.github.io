@@ -185,7 +185,34 @@ export const relations = [
 ] as const;
 
 /** Single-file entries under src/content. */
+const statRow = z.object({ name: text, count: z.int().min(0), percent: z.number().min(0).max(100).optional() });
+const statPeriod = z.object({
+  label: text,
+  start: z.iso.date(),
+  end: z.iso.date(),
+  visitors: z.int().min(0),
+  cvViews: z.int().min(0),
+  cvDownloads: z.int().min(0),
+  contacts: z.int().min(0),
+  topPages: z.array(statRow).default([]),
+  sections: z.array(statRow).default([]),
+  readingTime: z.array(statRow).default([]),
+  contactClicks: z.array(statRow).default([]),
+  referrers: z.array(statRow).default([]),
+  countries: z.array(statRow).default([]),
+});
+
+/** Visitor stats pulled daily from GoatCounter by .github/workflows/stats.yml; shown read-only in the CMS. */
+export const statsSchema = z.object({
+  updated: z.union([z.literal(''), z.iso.datetime()]).default(''),
+  dashboard: url,
+  periods: z.array(statPeriod).default([]),
+});
+export type Stats = z.infer<typeof statsSchema>;
+export type StatPeriod = z.infer<typeof statPeriod>;
+
 export const singletons = {
   profile: profileSchema,
   skills: skillsSchema,
+  stats: statsSchema,
 } as const;

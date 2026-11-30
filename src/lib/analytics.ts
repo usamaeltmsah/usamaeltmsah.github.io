@@ -51,3 +51,8 @@ export function contactEvent(href: string, origin: string): string | undefined {
   const site = Object.keys(OUTBOUND).find((h) => host === h || host.endsWith(`.${h}`));
   return site && `outbound-${OUTBOUND[site]}`;
 }
+
+/** Events that mean a visitor tried to get in touch; their sum is the "contacts" goal. */
+export const CONTACT_EVENTS: readonly string[] = [
+  'contact-email', 'contact-copy-email', 'cta-hire-me', 'outbound-linkedin', 'outbound-upwork',
+];

@@ -1,0 +1,79 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { statsSchema } from '../src/lib/schemas';
+import { periodRange, summarize, type PeriodInput } from '../scripts/stats';
+
+const input = (over: Partial<PeriodInput> = {}): PeriodInput => ({
+  label: 'Last 7 days',
+  start: new Date('2026-11-23T08:00:00Z'),
+  end: new Date('2026-11-30T08:41:00Z'),
+  total: 130,
+  totalEvents: 30,
+  hits: [
+    { path: '/', event: false, count: 80 },
+    { path: '/cv/', event: false, count: 12 },
+    { path: '/cv-download/', event: false, count: 3 },
+    { path: '/projects/uf-news/', event: false, count: 5 },
+    { path: 'section-experience', event: true, count: 40 },
+    { path: 'section-contact', event: true, count: 20 },
+    { path: 'time-30s-home', event: true, count: 50 },
+    { path: 'download-cv', event: true, count: 4 },
+    { path: 'contact-email', event: true, count: 2 },
+    { path: 'outbound-upwork', event: true, count: 3 },
+    { path: 'outbound-github', event: true, count: 9 },
+  ],
+  referrers: [{ name: 'linkedin.com', count: 7 }, { name: 'Google', count: 9 }, { name: 'none', count: 0 }],
+  countries: [{ name: 'Egypt', count: 30 }],
+  ...over,
+});
+
+describe('periodRange', () => {
+  it('covers the last N days with the start rounded down to the hour', () => {
+    const { start, end } = periodRange(new Date('2026-11-30T08:41:12Z'), 7);
+    expect(start.toISOString()).toBe('2026-11-23T08:00:00.000Z');
+    expect(end.toISOString()).toBe('2026-11-30T08:41:12.000Z');
+  });
+});
+
+describe('summarize', () => {
+  const s = summarize(input());
+
+  it('counts visitors without events, CV views and CV downloads', () => {
+    expect(s).toMatchObject({ start: '2026-11-23', end: '2026-11-30', visitors: 100, cvViews: 15, cvDownloads: 4 });
+  });
+
+  it('sums contact clicks, leaving out non-contact links such as GitHub', () => {
+    expect(s.contacts).toBe(5);
+    expect(s.contactClicks).toEqual([{ name: 'outbound-upwork', count: 3 }, { name: 'contact-email', count: 2 }]);
+  });
+
+  it('reports section reach as a share of homepage visitors', () => {
+    expect(s.sections).toEqual([
+      { name: 'experience', count: 40, percent: 50 },
+      { name: 'contact', count: 20, percent: 25 },
+    ]);
+  });
+
+  it('sorts lists by count and drops empty rows', () => {
+    expect(s.topPages.map((r) => r.name)).toEqual(['/', '/cv/', '/projects/uf-news/', '/cv-download/']);
+    expect(s.referrers).toEqual([{ name: 'Google', count: 9 }, { name: 'linkedin.com', count: 7 }]);
+    expect(s.readingTime).toEqual([{ name: 'time-30s-home', count: 50 }]);
+  });
+
+  it('handles a period with no traffic', () => {
+    const empty = summarize(input({ total: 0, totalEvents: 0, hits: [], referrers: [], countries: [] }));
+    expect(empty).toMatchObject({ visitors: 0, cvViews: 0, cvDownloads: 0, contacts: 0, sections: [], topPages: [] });
+  });
+
+  it('produces data the CMS schema accepts', () => {
+    expect(() => statsSchema.parse({ updated: '2026-11-30T08:41:12Z', dashboard: 'https://x.goatcounter.com', periods: [s] })).not.toThrow();
+  });
+});
+
+describe('src/content/stats.json', () => {
+  it('matches the schema', () => {
+    const file = JSON.parse(readFileSync(join(import.meta.dirname, '../src/content/stats.json'), 'utf8'));
+    expect(() => statsSchema.parse(file)).not.toThrow();
+  });
+});

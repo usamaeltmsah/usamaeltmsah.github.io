@@ -1,0 +1,64 @@
+// Turns GoatCounter API responses into the summary the CMS shows (src/content/stats.json).
+import { CONTACT_EVENTS } from '../src/lib/analytics.ts';
+import type { StatPeriod } from '../src/lib/schemas.ts';
+
+/** A path or event row from GET /stats/hits. */
+export interface Hit { path: string; event: boolean; count: number }
+/** A row from GET /stats/{toprefs,locations,…}. */
+export interface Row { name: string; count: number }
+
+export interface PeriodInput {
+  label: string;
+  start: Date;
+  end: Date;
+  /** `total` and `total_events` from GET /stats/total. */
+  total: number;
+  totalEvents: number;
+  hits: Hit[];
+  referrers: Row[];
+  countries: Row[];
+}
+
+const TOP = 10;
+const CV_PATHS = ['/cv/', '/cv-download/'];
+
+const day = (d: Date) => d.toISOString().slice(0, 10);
+const byCount = (a: Row, b: Row) => b.count - a.count || a.name.localeCompare(b.name);
+const top = (rows: Row[], n = TOP) => rows.filter((r) => r.count > 0).sort(byCount).slice(0, n);
+const pct = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 1000) / 10 : 0);
+
+/** The last `days` days up to `now`, with the start rounded down to the hour as the API asks. */
+export function periodRange(now: Date, days: number): { start: Date; end: Date } {
+  const end = new Date(now);
+  const start = new Date(now.getTime() - days * 86_400_000);
+  start.setUTCMinutes(0, 0, 0);
+  return { start, end };
+}
+
+export function summarize(p: PeriodInput): StatPeriod {
+  const pages = p.hits.filter((h) => !h.event);
+  const events = new Map<string, number>();
+  for (const h of p.hits.filter((x) => x.event)) events.set(h.path, (events.get(h.path) ?? 0) + h.count);
+  const eventRows = (keep: (name: string) => boolean) =>
+    [...events].filter(([name]) => keep(name)).map(([name, count]) => ({ name, count }));
+  const home = pages.filter((h) => h.path === '/' || h.path === '/index.html').reduce((n, h) => n + h.count, 0);
+  const contactClicks = top(eventRows((n) => CONTACT_EVENTS.includes(n)), CONTACT_EVENTS.length);
+
+  return {
+    label: p.label,
+    start: day(p.start),
+    end: day(p.end),
+    visitors: Math.max(0, p.total - p.totalEvents),
+    cvViews: pages.filter((h) => CV_PATHS.includes(h.path)).reduce((n, h) => n + h.count, 0),
+    cvDownloads: events.get('download-cv') ?? 0,
+    contacts: contactClicks.reduce((n, r) => n + r.count, 0),
+    topPages: top(pages.map((h) => ({ name: h.path, count: h.count }))),
+    // Share of homepage visitors who reached each section.
+    sections: top(eventRows((n) => n.startsWith('section-')), 20)
+      .map((r) => ({ name: r.name.slice('section-'.length), count: r.count, percent: pct(r.count, home) })),
+    readingTime: top(eventRows((n) => n.startsWith('time-')), 30),
+    contactClicks,
+    referrers: top(p.referrers),
+    countries: top(p.countries),
+  };
+}
