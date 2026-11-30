@@ -249,7 +249,7 @@ The event title is the page it happened on (`home`, `cv`, `projects-uf-news`).
 
 ### Visitor stats in the CMS
 
-The CMS has a read-only **Visitor stats** page (`src/content/stats.json`). For the last 7 and 30 days it shows visitors, average time on a page, CV page views and downloads, contact clicks, top pages, how far people scroll, reading time, referrers and countries, plus the tagged links to share.
+The CMS has a read-only **Visitor stats** page (`src/content/stats.json`). For the last 7 and 30 days it shows visitors, average time on a page, CV page views and downloads, contact clicks, top pages, how far people scroll, reading time, referrers and countries, plus the tagged links to share. Each headline number also shows its change against the same number of days just before, e.g. `+30% (was 32)`.
 
 The average time on a page is approximate: each page view reports a range (`visit-1-2m`), the average uses the middle of each range (15 minutes for "10m-plus"), and GoatCounter counts visitors rather than page views, so one person viewing three short pages may add one to `0-10s`, not three.
 

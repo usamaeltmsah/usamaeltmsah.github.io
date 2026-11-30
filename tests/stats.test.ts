@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { statsSchema } from '../src/lib/schemas';
-import { periodRange, summarize, type PeriodInput } from '../scripts/stats';
+import { countChange, periodRange, summarize, timeChange, withTrends, type PeriodInput } from '../scripts/stats';
 
 const input = (over: Partial<PeriodInput> = {}): PeriodInput => ({
   label: 'Last 7 days',
@@ -93,5 +93,29 @@ describe('src/content/stats.json', () => {
   it('matches the schema', () => {
     const file = JSON.parse(readFileSync(join(import.meta.dirname, '../src/content/stats.json'), 'utf8'));
     expect(() => statsSchema.parse(file)).not.toThrow();
+  });
+});
+
+describe('trends', () => {
+  it('describes count changes against the previous period', () => {
+    expect(countChange(42, 32)).toBe('+31% (was 32)');
+    expect(countChange(2, 4)).toBe('-50% (was 4)');
+    expect(countChange(5, 0)).toBe('new (was 0)');
+    expect(countChange(3, 3)).toBe('no change');
+    expect(countChange(0, 0)).toBe('no change');
+  });
+
+  const now = summarize(input());
+  const before = summarize(input({ total: 60, totalEvents: 10, hits: [{ path: '/', event: false, count: 40 }, { path: 'visit-0-10s', event: true, count: 4 }] }));
+
+  it('describes the change in average time on a page', () => {
+    expect(timeChange(now, before)).toBe('+21s (was 5s)');
+    expect(timeChange(now, summarize(input({ hits: [] })))).toBe('');
+  });
+
+  it('adds every trend to the current period', () => {
+    expect(withTrends(now, before)).toMatchObject({
+      visitors: 100, visitorsChange: '+100% (was 50)', cvViewsChange: 'new (was 0)', contactsChange: 'new (was 0)', averageTimeChange: '+21s (was 5s)',
+    });
   });
 });

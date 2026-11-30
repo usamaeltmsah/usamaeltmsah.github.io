@@ -63,6 +63,7 @@ export function summarize(p: PeriodInput): StatPeriod {
     cvDownloads: events.get('download-cv') ?? 0,
     contacts: contactClicks.reduce((n, r) => n + r.count, 0),
     averageTimeOnPage: timed > 0 ? formatDuration(avg) : '',
+    visitorsChange: '', cvViewsChange: '', cvDownloadsChange: '', contactsChange: '', averageTimeChange: '',
     averageTimeOnPageSeconds: avg,
     pageViewsTimed: timed,
     // In bucket order (shortest first) rather than by count, so it reads as a distribution.
@@ -75,5 +76,33 @@ export function summarize(p: PeriodInput): StatPeriod {
     contactClicks,
     referrers: top(named(p.referrers, UNKNOWN.referrers).filter((r) => r.name !== p.ownHost && !r.name.startsWith(`${p.ownHost}/`))),
     countries: top(named(p.countries, UNKNOWN.countries)),
+  };
+}
+
+/** "+30% (was 32)", "-50% (was 4)", "new (was 0)" or "no change". */
+export function countChange(now: number, before: number): string {
+  if (now === before) return 'no change';
+  if (before === 0) return 'new (was 0)';
+  const pctDiff = Math.round(((now - before) / before) * 100);
+  return `${pctDiff > 0 ? '+' : ''}${pctDiff}% (was ${before})`;
+}
+
+/** "+12s (was 1m 5s)" for average times; '' when either period has no timed page views. */
+export function timeChange(now: StatPeriod, before: StatPeriod): string {
+  if (!now.pageViewsTimed || !before.pageViewsTimed) return '';
+  const diff = now.averageTimeOnPageSeconds - before.averageTimeOnPageSeconds;
+  if (diff === 0) return 'no change';
+  return `${diff > 0 ? '+' : '-'}${formatDuration(Math.abs(diff))} (was ${before.averageTimeOnPage})`;
+}
+
+/** The current period with its change against the period just before. */
+export function withTrends(now: StatPeriod, before: StatPeriod): StatPeriod {
+  return {
+    ...now,
+    visitorsChange: countChange(now.visitors, before.visitors),
+    cvViewsChange: countChange(now.cvViews, before.cvViews),
+    cvDownloadsChange: countChange(now.cvDownloads, before.cvDownloads),
+    contactsChange: countChange(now.contacts, before.contacts),
+    averageTimeChange: timeChange(now, before),
   };
 }

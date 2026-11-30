@@ -201,6 +201,12 @@ const statPeriod = z.object({
   averageTimeOnPageSeconds: z.int().min(0).default(0),
   pageViewsTimed: z.int().min(0).default(0),
   visitLengths: z.array(statRow).default([]),
+  /** Change against the same length of time just before, e.g. "+30% (was 32)". */
+  visitorsChange: z.string().default(''),
+  cvViewsChange: z.string().default(''),
+  cvDownloadsChange: z.string().default(''),
+  contactsChange: z.string().default(''),
+  averageTimeChange: z.string().default(''),
   topPages: z.array(statRow).default([]),
   sections: z.array(statRow).default([]),
   readingTime: z.array(statRow).default([]),

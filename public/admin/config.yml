@@ -146,16 +146,21 @@ singletons:
         label: Periods
         label_singular: Period
         widget: list
-        summary: "{{label}}: {{visitors}} visitors, avg. {{averageTimeOnPage}} on a page, {{contacts}} contact clicks, {{cvDownloads}} CV downloads"
+        summary: "{{label}}: {{visitors}} visitors ({{visitorsChange}}), avg. {{averageTimeOnPage}} on a page, {{contacts}} contact clicks, {{cvDownloads}} CV downloads"
         fields:
           - { name: label, label: Period }
           - { name: start, label: From }
           - { name: end, label: To }
           - { name: visitors, label: Visitors, widget: number, value_type: int, hint: "People who viewed at least one page." }
+          - { name: visitorsChange, label: Visitors vs. the period before, required: false, hint: "Compared with the same number of days just before." }
           - { name: cvViews, label: CV page views, widget: number, value_type: int, hint: "Visitors to /cv/ and /cv-download/." }
+          - { name: cvViewsChange, label: CV page views vs. the period before, required: false }
           - { name: cvDownloads, label: CV downloads, widget: number, value_type: int, hint: "Clicks on a Download CV button." }
+          - { name: cvDownloadsChange, label: CV downloads vs. the period before, required: false }
           - { name: contacts, label: Contact clicks, widget: number, value_type: int, hint: "Email, Copy email, Hire me, LinkedIn and Upwork clicks combined." }
+          - { name: contactsChange, label: Contact clicks vs. the period before, required: false }
           - { name: averageTimeOnPage, label: Average time on a page, required: false, hint: "How long a page stayed open and visible, averaged over every visitor. Approximate: each page view is sent as a range (e.g. 1-2m) and averaged from the middle of each range." }
+          - { name: averageTimeChange, label: Average time vs. the period before, required: false }
           - { name: averageTimeOnPageSeconds, label: Average time on a page (seconds), widget: number, value_type: int, required: false }
           - { name: pageViewsTimed, label: Page views timed, widget: number, value_type: int, required: false, hint: "How many page views the average is based on." }
           - name: visitLengths
