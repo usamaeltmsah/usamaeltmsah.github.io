@@ -72,11 +72,15 @@ Paste the client's words exactly as written into **Client feedback**, pick the *
 
 ### Case studies
 
-Fill in **Case study: the problem** on a public project and it gets its own page at `/projects/<name>/`. The homepage card then shows a **Case study →** link, and the page is added to the sitemap and `llms.txt`. The page has four sections, each skipped while its field is empty: the problem, your approach (followed by the project's highlights), the tricky part, and the result. Leave a blank line between paragraphs. **More screenshots** adds a gallery; like every screenshot, each one must be at least 700px wide.
+Fill in **Case study: the problem** on a public project and it gets its own page at `/projects/<name>/`. The homepage card then shows a **Case study →** link, its phone mockup opens the page, the project's screen inside the Experience phones gets a **Read case study** row, and the page is added to the sitemap and `llms.txt`. The page has four sections, each skipped while its field is empty: the problem, your approach (followed by the project's highlights), the tricky part, and the result. Leave a blank line between paragraphs. **More screenshots** adds a gallery; like every screenshot, each one must be at least 700px wide.
 
 Each case study also gets its own link-preview image for LinkedIn, X and Slack: a 1200×630 card with the project's name, description, tags and phone screenshot (or an app-style icon when there's no sharp screenshot). The build renders `src/pages/share/[id].astro` with headless Chrome into `/share/<name>.png` (`scripts/share-images.ts`), then removes the card pages, so only the images are published. To change the design, edit that page.
 
 Write what the code really does, and only use numbers you can share. Hiring managers read the tricky part most. Private client work never gets a page.
+
+### How I work
+
+**Profile → How I work** holds the steps shown in the homepage section of the same name, after Client feedback (up to six, in order). Write them from the client's side and keep each to one or two sentences. Remove every step to hide the section.
 
 ### Private client projects
 

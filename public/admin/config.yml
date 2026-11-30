@@ -61,6 +61,17 @@ singletons:
         fields:
           - { name: value, label: Value, hint: "Short, e.g. 4.8★ or 50×. Avoid earnings or rates." }
           - { name: label, label: Label }
+      - name: process
+        label: How I work
+        label_singular: Step
+        widget: list
+        required: false
+        max: 6
+        summary: "{{title}}"
+        hint: "The steps of working with you, shown on the homepage after Client feedback. Drag to reorder; leave empty to hide the section."
+        fields:
+          - { name: title, label: Step, hint: "Two to four words, e.g. Ship to the App Store." }
+          - { name: text, label: What happens, widget: text, hint: "One or two sentences, from the client's side." }
       - name: profiles
         label: Social profiles
         label_singular: Profile

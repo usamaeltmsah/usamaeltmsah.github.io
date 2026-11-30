@@ -23,6 +23,8 @@ export const profileSchema = z.object({
   summary: text,
   location: z.object({ city: text, countryCode: z.string().length(2), region: z.string().default('') }),
   stats: z.array(z.object({ value: text, label: text })).max(4),
+  /** "How I work" steps on the homepage, in order. */
+  process: z.array(z.object({ title: text, text })).max(6).default([]),
   profiles: z.array(z.object({ network: text, username: z.string().default(''), url: z.url() })),
 });
 

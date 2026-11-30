@@ -31,6 +31,24 @@
       "label": "multi-month client engagements on Upwork"
     }
   ],
+  "process": [
+    {
+      "title": "Scope",
+      "text": "A short call to agree on the goal, the screens and the milestones. You get a written plan before any code is written."
+    },
+    {
+      "title": "Build in weekly steps",
+      "text": "Native Swift, SwiftUI and UIKit, with a TestFlight build every week so you can try the progress on your own iPhone."
+    },
+    {
+      "title": "Ship to the App Store",
+      "text": "I prepare the App Store Connect listing, handle review feedback and stay on it until the app is approved."
+    },
+    {
+      "title": "Support after launch",
+      "text": "Bug fixes, crash monitoring and updates for new iOS versions, so the app keeps working after release."
+    }
+  ],
   "profiles": [
     {
       "network": "GitHub",

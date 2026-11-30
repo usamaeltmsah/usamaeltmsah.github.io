@@ -108,7 +108,9 @@ const phoneData = {
           {p.highlights.length > 0 && <ul>{p.highlights.map((h) => <li>{h}</li>)}</ul>}
           <div class="links" style="margin-top:16px">{p.caseStudy && <a href={caseStudyPath(p.id)} aria-label={`Case study: how I built ${p.name}`}>Case study →</a>}<a href={p.url} target="_blank" rel="noopener" aria-label={`Code for ${p.name} on GitHub`}>Code ↗</a>{p.demo && <a href={p.demo} target="_blank" rel="noopener" aria-label={`Demo of ${p.name}`}>Demo ↗</a>}</div>
         </div>
-        {screenshot(p.image) && <div class="mini-phone"><Image src={screenshot(p.image)!} alt={`${p.name} screenshot`} widths={[200, 400]} sizes="200px" /></div>}
+        {screenshot(p.image) && (p.caseStudy
+          ? <a class="mini-phone" href={caseStudyPath(p.id)} tabindex="-1" aria-hidden="true"><Image src={screenshot(p.image)!} alt="" widths={[200, 400]} sizes="200px" /></a>
+          : <div class="mini-phone"><Image src={screenshot(p.image)!} alt={`${p.name} screenshot`} widths={[200, 400]} sizes="200px" /></div>)}
       </article>
     ))}
     <div class="feat-grid">
@@ -119,7 +121,9 @@ const phoneData = {
             <h3>{p.name}</h3><p>{p.description}</p>
             <div class="links" style="margin-top:14px">{p.caseStudy && <a href={caseStudyPath(p.id)} aria-label={`Case study: how I built ${p.name}`}>Case study →</a>}<a href={p.url} target="_blank" rel="noopener" aria-label={`Code for ${p.name} on GitHub`}>Code ↗</a>{p.demo && <a href={p.demo} target="_blank" rel="noopener" aria-label={`Demo of ${p.name}`}>Demo ↗</a>}</div>
           </div>
-          {screenshot(p.image) && <div class="mini-phone"><Image src={screenshot(p.image)!} alt={`${p.name} screenshot`} widths={[150, 300]} sizes="150px" /></div>}
+          {screenshot(p.image) && (p.caseStudy
+            ? <a class="mini-phone" href={caseStudyPath(p.id)} tabindex="-1" aria-hidden="true"><Image src={screenshot(p.image)!} alt="" widths={[150, 300]} sizes="150px" /></a>
+            : <div class="mini-phone"><Image src={screenshot(p.image)!} alt={`${p.name} screenshot`} widths={[150, 300]} sizes="150px" /></div>)}
         </article>
       ))}
     </div>
@@ -185,9 +189,23 @@ const phoneData = {
 </section>
 )}
 
+{resume.process.length > 0 && (
+<section class="wrap section" id="process" aria-labelledby="t-process">
+  <span class="kicker">04 / How I work</span>
+  <h2 class="sec-title" id="t-process">From idea to App Store.</h2>
+  <p class="sec-sub">What working together looks like, step by step.</p>
+  <ol class="steps">
+    {resume.process.map((s, i) => (
+      <li class="step surface reveal"><span class="step-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3><p>{s.text}</p></li>
+    ))}
+  </ol>
+  <div class="cta"><a class="btn primary" href="#contact">Start a project</a></div>
+</section>
+)}
+
 {gh && (
 <section class="wrap section" id="opensource" aria-labelledby="t-gh">
-  <span class="kicker">04 / Open source</span>
+  <span class="kicker">05 / Open source</span>
   <div class="head-row">
     <div><h2 class="sec-title" id="t-gh">Live from GitHub.</h2>
     <p class="sec-sub">Pulled from the GitHub API and refreshed daily.</p></div>
@@ -221,7 +239,7 @@ const phoneData = {
 )}
 
 <section class="wrap section" id="experience" aria-labelledby="t-exp">
-  <span class="kicker">05 / Experience</span>
+  <span class="kicker">06 / Experience</span>
   <h2 class="sec-title" id="t-exp">Where I've worked.</h2>
   <p class="sec-sub phones-only">Each role is an iPhone running a small app, newest first. Scroll to deal through them, then tap the screen to switch tabs or open a project.</p>
   <div class="phones phones-only" style={`--n:${phoneData.roles.length}`} data-entry={phoneEntry}>
@@ -247,7 +265,7 @@ const phoneData = {
 
 {resume.volunteer.length > 0 && (
 <section class="wrap section" id="volunteering" aria-labelledby="t-vol">
-  <span class="kicker">06 / Volunteering</span>
+  <span class="kicker">07 / Volunteering</span>
   <h2 class="sec-title" id="t-vol">Giving back.</h2>
   <p class="sec-sub">Teaching, organizing and supporting student communities.</p>
   <div class="vols">
@@ -267,7 +285,7 @@ const phoneData = {
 )}
 
 <section class="wrap section" id="activities" aria-labelledby="t-act">
-  <span class="kicker">07 / Activities</span>
+  <span class="kicker">08 / Activities</span>
   <h2 class="sec-title" id="t-act">Beyond the day job.</h2>
   <p class="sec-sub">Challenges, communities and side quests that keep me sharp.</p>
   <div class="acts">
@@ -291,7 +309,7 @@ const phoneData = {
 </section>
 
 <section class="wrap section" id="skills" aria-labelledby="t-skills">
-  <span class="kicker">08 / Skills</span>
+  <span class="kicker">09 / Skills</span>
   <h2 class="sec-title" id="t-skills">How I work.</h2>
   <p class="sec-sub">The people side matters as much as the code.</p>
   <div class="soft reveal">
@@ -304,7 +322,7 @@ const phoneData = {
 
 {feed.length > 0 && (
 <section class="wrap section" id="writing" aria-labelledby="t-posts">
-  <span class="kicker">09 / Writing & videos</span>
+  <span class="kicker">10 / Writing & videos</span>
   <h2 class="sec-title" id="t-posts">Latest from dev.to and YouTube.</h2>
   <p class="sec-sub">Synced automatically every day.</p>
   <div class="posts">

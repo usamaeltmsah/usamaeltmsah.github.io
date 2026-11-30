@@ -214,12 +214,13 @@ export function createApp(role: TimelineRole, data: Timeline, tint: string): Pho
     if (shot) { drawImage(ctx, shot, 40, y, W - 80, 340, 26, 'contain'); y += 380; }
     group('About', [textRow(p.description, 4)]);
     const links = [
+      p.caseStudy && { label: 'Read case study', value: 'How I built it', url: p.caseStudy },
       p.url && { label: 'View code', value: 'GitHub', url: p.url },
       p.demo && { label: 'Watch demo', value: 'YouTube', url: p.demo },
-    ].filter((l): l is { label: string; value: string; url: string } => Boolean(l)).map((l): Row => ({ h: 88, id: `l-${l.label}`, chevron: false, action: () => open(l.url), draw: (ry) => {
+    ].filter((l): l is { label: string; value: string; url: string } => Boolean(l)).map((l): Row => ({ h: 88, id: `l-${l.label}`, chevron: false, action: () => (l.url.startsWith('/') ? location.assign(l.url) : open(l.url)), draw: (ry) => {
       ctx.font = `400 33px ${SF}`; ctx.fillStyle = tint; ctx.fillText(l.label, 72, ry + 56);
       ctx.fillStyle = IOS.secondary; ctx.textAlign = 'right'; ctx.fillText(l.value, W - 110, ry + 56); ctx.textAlign = 'left';
-      arrowOut(ctx, W - 92, ry + 44, IOS.tertiary);
+      if (!l.url.startsWith('/')) arrowOut(ctx, W - 92, ry + 44, IOS.tertiary);
     } }));
     if (links.length) group('', links);
     if (p.highlights.length) group('Highlights', p.highlights.map(checkRow));

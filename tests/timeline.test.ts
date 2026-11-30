@@ -87,6 +87,11 @@ describe('buildTimeline', () => {
     expect(buildTimeline(r, NOW).roles[0].skills).toEqual([{ name: 'UI', keywords: ['SwiftUI'] }]);
   });
 
+  it('links projects with a write-up to their case study page', () => {
+    const r = buildResume({ ...content, projects: [project('app', 'market', { problem: 'Why it was needed.' }), project('plain', 'market')] }, '2026-11-04');
+    expect(buildTimeline(r, NOW).projects.map((p) => p.caseStudy)).toEqual(['/projects/app/', '']);
+  });
+
   it('carries only public links for private projects', () => {
     const r = buildResume({ ...content, projects: [project('secret', 'market', { private: true, url: 'https://leak.example' })] }, '2026-11-04');
     expect(buildTimeline(r, NOW).projects[0]).toMatchObject({ private: true, url: '' });

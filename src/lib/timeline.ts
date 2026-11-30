@@ -1,3 +1,4 @@
+import { caseStudyPath } from './case-study';
 import { byRecency, range, type Resume } from './resume';
 import type { experienceTypes } from './schemas';
 
@@ -6,6 +7,8 @@ export type Kind = (typeof experienceTypes)[number] | 'Volunteering' | 'Educatio
 export type TimelineProject = {
   id: string; name: string; period: string; description: string; highlights: string[];
   tech: string[]; url: string; demo: string; image: string; color: string; private: boolean;
+  /** Path of the project's case study page, or '' when it has none. */
+  caseStudy: string;
 };
 
 export type TimelineRole = {
@@ -66,6 +69,7 @@ export function buildTimeline(r: Resume, now: Date): Timeline {
   const projects: TimelineProject[] = r.projects.map((p) => ({
     id: p.id, name: p.name, period: p.period, description: p.description, highlights: p.highlights,
     tech: p.keywords, url: p.url, demo: p.demo, image: p.image, color: p.color, private: p.private,
+    caseStudy: p.caseStudy ? caseStudyPath(p.id) : '',
   }));
   const byId = new Map(projects.map((p) => [p.id, p]));
   const activityImage = (ids: { id: string }[]) =>

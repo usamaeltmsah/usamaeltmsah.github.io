@@ -255,6 +255,13 @@ h1{font:800 clamp(40px,6.2vw,72px)/1.02 var(--display);letter-spacing:-.045em}
 .quotes{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px) / 2.15);gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 8px;margin:-4px -2px 0;scroll-padding-inline:2px}
 .quotes::-webkit-scrollbar{display:none}
 .quotes:focus-visible{outline-offset:6px}
+a.mini-phone{display:block}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:none}
+.step{padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+.step-n{font:600 13px var(--mono);letter-spacing:.08em;color:var(--accent)}
+.step h3{font:700 20px/1.25 var(--display);letter-spacing:-.02em}
+.step p{color:var(--muted);margin:0}
+#process .cta{margin-top:28px}
 .quote{margin:0;padding:28px;display:flex;flex-direction:column;gap:14px;position:relative;scroll-snap-align:start}
 .quote::before{content:"“";position:absolute;top:6px;right:20px;font:800 72px/1 var(--display);color:var(--accent);opacity:.18}
 .stars{color:#f5b301;letter-spacing:2px;font-size:15px}
