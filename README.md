@@ -239,7 +239,7 @@ scripts/lazy-entry.ts     # build integration: emits the phone stack as a lazy c
 - Structured data: JSON-LD `Person`, `ProfilePage` and `WebSite`, all built from the content.
 - Agent-friendly: `llms.txt`, a markdown copy of the page, a machine-readable resume, `robots.txt` content signals (search and AI input allowed, training disallowed), and WebMCP tools (`get_profile`, `list_projects`, `get_skills`, `get_contact`, `download_resume`) for browsers that support `navigator.modelContext`.
 
-The **Lighthouse** workflow (`.github/workflows/lighthouse.yml`, settings in `lighthouserc.json`) audits `/`, `/cv/` and a case study on every push. It fails if Accessibility, Best Practices or SEO drop below 100, and warns if Performance drops below 90. The reports are attached to each run as `lighthouse-reports`. To check the live site by hand:
+The **Lighthouse** workflow (`.github/workflows/lighthouse.yml`, settings in `lighthouserc.json`) audits `/`, `/cv/` and a case study on every push. It fails if Accessibility, Best Practices or SEO drop below 100, and warns if Performance drops below 90. The reports are attached to each run as `lighthouse-reports`. The `robots-txt` audit is skipped: the bundled Lighthouse flags the `Content-Signal` line (the no-AI-training signal) as an unknown directive. To check the live site by hand:
 
 ```bash
 npx lighthouse https://usamaeltmsah.github.io/ --view
