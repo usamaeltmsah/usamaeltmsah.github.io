@@ -12,7 +12,7 @@ const input = (over: Partial<PeriodInput> = {}): PeriodInput => ({
   totalEvents: 30,
   hits: [
     { path: '/', event: false, count: 80 },
-    { path: '/cv/', event: false, count: 12 },
+    { path: '/cv', event: false, count: 12 },
     { path: '/cv-download/', event: false, count: 3 },
     { path: '/projects/uf-news/', event: false, count: 5 },
     { path: 'section-experience', event: true, count: 40 },
@@ -23,7 +23,8 @@ const input = (over: Partial<PeriodInput> = {}): PeriodInput => ({
     { path: 'outbound-upwork', event: true, count: 3 },
     { path: 'outbound-github', event: true, count: 9 },
   ],
-  referrers: [{ name: 'linkedin.com', count: 7 }, { name: 'Google', count: 9 }, { name: 'none', count: 0 }],
+  ownHost: 'usamaeltmsah.github.io',
+  referrers: [{ name: 'linkedin.com', count: 7 }, { name: 'Google', count: 9 }, { name: 'none', count: 0 }, { name: 'usamaeltmsah.github.io/cv', count: 13 }, { name: 'usamaeltmsah.github.io', count: 1 }],
   countries: [{ name: 'Egypt', count: 30 }],
   ...over,
 });
@@ -55,8 +56,12 @@ describe('summarize', () => {
     ]);
   });
 
-  it('sorts lists by count and drops empty rows', () => {
-    expect(s.topPages.map((r) => r.name)).toEqual(['/', '/cv/', '/projects/uf-news/', '/cv-download/']);
+  it('matches CV pages with or without the trailing slash', () => {
+    expect(summarize(input({ hits: [{ path: '/cv/', event: false, count: 2 }, { path: '/cv-download', event: false, count: 1 }] })).cvViews).toBe(3);
+  });
+
+  it('sorts lists by count and drops empty rows and links within the site', () => {
+    expect(s.topPages.map((r) => r.name)).toEqual(['/', '/cv', '/projects/uf-news/', '/cv-download/']);
     expect(s.referrers).toEqual([{ name: 'Google', count: 9 }, { name: 'linkedin.com', count: 7 }]);
     expect(s.readingTime).toEqual([{ name: 'time-30s-home', count: 50 }]);
   });

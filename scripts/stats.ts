@@ -15,6 +15,8 @@ export interface PeriodInput {
   total: number;
   totalEvents: number;
   hits: Hit[];
+  /** The site's own host; links between its pages aren't referrers. */
+  ownHost: string;
   referrers: Row[];
   countries: Row[];
 }
@@ -22,7 +24,9 @@ export interface PeriodInput {
 const TOP = 10;
 /** GoatCounter lists visits with no referrer or unknown location under an empty name. */
 const UNKNOWN = { referrers: 'Direct or unknown', countries: 'Unknown' };
-const CV_PATHS = ['/cv/', '/cv-download/'];
+// GoatCounter stores paths without the trailing slash (/cv), so paths are compared without it.
+const CV_PATHS = ['/cv', '/cv-download'];
+const bare = (path: string) => path.replace(/(\/index\.html|\/)$/, '') || '/';
 
 const day = (d: Date) => d.toISOString().slice(0, 10);
 const byCount = (a: Row, b: Row) => b.count - a.count || a.name.localeCompare(b.name);
@@ -44,7 +48,7 @@ export function summarize(p: PeriodInput): StatPeriod {
   for (const h of p.hits.filter((x) => x.event)) events.set(h.path, (events.get(h.path) ?? 0) + h.count);
   const eventRows = (keep: (name: string) => boolean) =>
     [...events].filter(([name]) => keep(name)).map(([name, count]) => ({ name, count }));
-  const home = pages.filter((h) => h.path === '/' || h.path === '/index.html').reduce((n, h) => n + h.count, 0);
+  const home = pages.filter((h) => bare(h.path) === '/').reduce((n, h) => n + h.count, 0);
   const contactClicks = top(eventRows((n) => CONTACT_EVENTS.includes(n)), CONTACT_EVENTS.length);
 
   return {
@@ -52,7 +56,7 @@ export function summarize(p: PeriodInput): StatPeriod {
     start: day(p.start),
     end: day(p.end),
     visitors: Math.max(0, p.total - p.totalEvents),
-    cvViews: pages.filter((h) => CV_PATHS.includes(h.path)).reduce((n, h) => n + h.count, 0),
+    cvViews: pages.filter((h) => CV_PATHS.includes(bare(h.path))).reduce((n, h) => n + h.count, 0),
     cvDownloads: events.get('download-cv') ?? 0,
     contacts: contactClicks.reduce((n, r) => n + r.count, 0),
     topPages: top(pages.map((h) => ({ name: h.path, count: h.count }))),
@@ -61,7 +65,7 @@ export function summarize(p: PeriodInput): StatPeriod {
       .map((r) => ({ name: r.name.slice('section-'.length), count: r.count, percent: pct(r.count, home) })),
     readingTime: top(eventRows((n) => n.startsWith('time-')), 30),
     contactClicks,
-    referrers: top(named(p.referrers, UNKNOWN.referrers)),
+    referrers: top(named(p.referrers, UNKNOWN.referrers).filter((r) => r.name !== p.ownHost && !r.name.startsWith(`${p.ownHost}/`))),
     countries: top(named(p.countries, UNKNOWN.countries)),
   };
 }

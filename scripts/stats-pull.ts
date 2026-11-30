@@ -2,6 +2,7 @@
 // "Visitor stats" page. Run daily by .github/workflows/stats.yml; needs GOATCOUNTER_TOKEN.
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { GOATCOUNTER_CODE } from '../src/lib/analytics.ts';
 import { statsSchema } from '../src/lib/schemas.ts';
 import { periodRange, summarize, type Hit, type Row } from './stats.ts';
@@ -13,6 +14,7 @@ if (!GOATCOUNTER_CODE) throw new Error('GOATCOUNTER_CODE in src/lib/analytics.ts
 const site = `https://${GOATCOUNTER_CODE}.goatcounter.com`;
 const PERIODS = [{ label: 'Last 7 days', days: 7 }, { label: 'Last 30 days', days: 30 }];
 const MAX_PAGES = 10;
+const ownHost = new URL(JSON.parse(readFileSync(join(import.meta.dirname, '../src/content/profile.json'), 'utf8')).url).host;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -65,7 +67,7 @@ for (const { label, days } of PERIODS) {
   const total = await api<{ total: number; total_events: number }>('/stats/total', range, { total: 0, total_events: 0 });
   periods.push(summarize({
     label, start, end, total: total.total, totalEvents: total.total_events,
-    hits: await allHits(range), referrers: await rows('toprefs', range), countries: await rows('locations', range),
+    hits: await allHits(range), ownHost, referrers: await rows('toprefs', range), countries: await rows('locations', range),
   }));
 }
 
