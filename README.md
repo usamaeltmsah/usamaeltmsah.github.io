@@ -222,6 +222,19 @@ npx lighthouse https://usamaeltmsah.github.io/ --view
 
 [GoatCounter](https://usamaeltmsah.goatcounter.com) counts page views on every page, without cookies, so no consent banner is needed. Clicks on the CV PDF and JSON download buttons are recorded as the events `download-cv` and `download-json`; the event title says which button was used.
 
+`src/scripts/analytics.ts` adds engagement events, each sent at most once per page view:
+
+| Event | When |
+|---|---|
+| `section-<id>` | A homepage section (`work`, `experience`, `resume`, `contact`…) first reaches the top three quarters of the screen |
+| `time-30s-<page>`, `time-2m-<page>`, `time-5m-<page>` | The page has been visible that long (time in a background tab doesn't count) |
+| `contact-email`, `contact-copy-email`, `cta-hire-me` | The email link, the Copy email button, or a link to `#contact` is clicked |
+| `outbound-linkedin`, `outbound-upwork`, `outbound-github`… | A profile link is clicked |
+
+The event title is the page it happened on (`home`, `cv`, `projects-uf-news`).
+
+**Sharing the CV:** share `https://usamaeltmsah.github.io/cv-download/` rather than `/cv.pdf`. A PDF can't run the counter, so opens of a direct PDF link aren't counted; `/cv-download/` counts the visit, then forwards to the PDF. It's `noindex` and left out of the sitemap.
+
 - The site code is `GOATCOUNTER_CODE` in `src/lib/analytics.ts`. Set it to `''` to turn analytics off.
 - `count.js` ignores localhost, so the dev server and the PDF and share-image builds aren't counted.
 - To skip your own visits, open `https://usamaeltmsah.github.io/#toggle-goatcounter` once in each browser you use.

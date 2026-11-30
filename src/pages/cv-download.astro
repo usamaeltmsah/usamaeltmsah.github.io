@@ -1,0 +1,32 @@
+---
+// A countable CV link to share: a PDF can't run the counter, so this page counts the visit,
+// then forwards to the PDF. Share https://<site>/cv-download/ instead of /cv.pdf.
+import Analytics from '../components/Analytics.astro';
+import { getResume } from '../lib/data';
+
+const b = (await getResume()).basics;
+const pdf = '/cv.pdf';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{b.name}, CV (PDF)</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content={`4;url=${pdf}`}>
+<Analytics />
+<!-- Forward once count.js has loaded and sent the view (it uses sendBeacon, which survives
+     the navigation), or after 2.5 s if it's blocked. -->
+<script is:inline define:vars={{ pdf }}>
+var start=Date.now(),go=setInterval(function(){
+  var gc=window.goatcounter,ready=gc&&gc.count;
+  if(ready||Date.now()-start>2500){clearInterval(go);setTimeout(function(){location.replace(pdf)},ready?300:0)}
+},100);
+</script>
+<style>body{font:16px/1.5 -apple-system,'Segoe UI',Roboto,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#16171a;background:#fafaf9}</style>
+</head>
+<body>
+<p>Opening the CV… <a href={pdf}>Open the PDF</a></p>
+</body>
+</html>
