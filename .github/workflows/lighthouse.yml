@@ -1,0 +1,43 @@
+name: Lighthouse
+
+# Audits the built site on every push. Accessibility, best practices and SEO must stay at 100;
+# a performance score under 90 only warns, since shared runners make it noisy.
+on:
+  push:
+    branches: [main]
+    paths-ignore: [src/content/stats.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build site, CV PDF and share images
+        run: npm run build:site && node scripts/cv-pdf.ts && node scripts/share-images.ts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHROME_PATH: /usr/bin/google-chrome
+      - name: Run Lighthouse
+        run: npx --yes @lhci/cli@0.15.1 autorun
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: lighthouse/
+          if-no-files-found: ignore

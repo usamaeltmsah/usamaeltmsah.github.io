@@ -168,6 +168,8 @@ The Vitest suite in [`tests/`](tests) guards both the content and the CMS:
 - **`timeline.test.ts`:** the Experience phone stack's data: order, dates and durations, and that each role lists only its own projects and skills.
 - **`lazy-entry.test.ts`:** filling in the phone stack's chunk URL after the build.
 - **`pdf-fit.test.ts`:** page counting and the 2-page auto-fit for the CV PDF.
+- **`links.test.ts`:** the internal link checker that runs at the end of every build (`scripts/check-links.ts`). It fails the build on a link to a missing page, file or `#anchor`.
+- **`stats.test.ts`, `analytics.test.ts`:** the visitor stats summary, trends against the previous period, time-on-page buckets and the tracking helpers.
 - **`ats.test.ts`:** the ATS rules themselves, including the failure cases they must catch.
 
 When upgrading Sveltia, bump the version in both `package.json` and `public/admin/index.html` (and the `$schema` line in `config.yml`). The tests will flag a mismatch.
@@ -205,6 +207,7 @@ scripts/pdf-fit.ts        # page counting + auto-fit (tested)
 scripts/ats.ts            # ATS check: reads the PDF back and verifies the text layer (tested)
 scripts/stats-pull.ts     # pulls GoatCounter stats into src/content/stats.json (daily workflow)
 scripts/stats.ts          # summarises the API responses for the CMS (tested)
+scripts/links.ts          # internal link checker (tested); scripts/check-links.ts runs it on dist
 scripts/lazy-entry.ts     # build integration: emits the phone stack as a lazy chunk for the inline loader
 .github/workflows/deploy.yml
 ```
@@ -218,7 +221,7 @@ scripts/lazy-entry.ts     # build integration: emits the phone stack as a lazy c
 - Structured data: JSON-LD `Person`, `ProfilePage` and `WebSite`, all built from the content.
 - Agent-friendly: `llms.txt`, a markdown copy of the page, a machine-readable resume, `robots.txt` content signals (search and AI input allowed, training disallowed), and WebMCP tools (`get_profile`, `list_projects`, `get_skills`, `get_contact`, `download_resume`) for browsers that support `navigator.modelContext`.
 
-After design changes, re-check with:
+The **Lighthouse** workflow (`.github/workflows/lighthouse.yml`, settings in `lighthouserc.json`) audits `/`, `/cv/` and a case study on every push. It fails if Accessibility, Best Practices or SEO drop below 100, and warns if Performance drops below 90. The reports are attached to each run as `lighthouse-reports`. To check the live site by hand:
 
 ```bash
 npx lighthouse https://usamaeltmsah.github.io/ --view
