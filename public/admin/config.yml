@@ -112,6 +112,90 @@ singletons:
           - { name: name, label: Interest }
           - { name: keywords, label: Keywords, widget: list, required: false }
 
+  - name: stats
+    label: Visitor stats
+    icon: monitoring
+    file: src/content/stats.json
+    format: json
+    readonly: true
+    fields:
+      - { name: updated, label: Last updated, hint: "Pulled from GoatCounter every morning (about 04:40 UTC) by the Visitor stats GitHub Action. Read-only here." }
+      - { name: dashboard, label: Full dashboard, hint: "Open it for charts, browsers, screen sizes and more." }
+      - name: periods
+        label: Periods
+        label_singular: Period
+        widget: list
+        summary: "{{label}}: {{visitors}} visitors, {{contacts}} contact clicks, {{cvDownloads}} CV downloads"
+        fields:
+          - { name: label, label: Period }
+          - { name: start, label: From }
+          - { name: end, label: To }
+          - { name: visitors, label: Visitors, widget: number, value_type: int, hint: "People who viewed at least one page." }
+          - { name: cvViews, label: CV page views, widget: number, value_type: int, hint: "Visitors to /cv/ and /cv-download/." }
+          - { name: cvDownloads, label: CV downloads, widget: number, value_type: int, hint: "Clicks on a Download CV button." }
+          - { name: contacts, label: Contact clicks, widget: number, value_type: int, hint: "Email, Copy email, Hire me, LinkedIn and Upwork clicks combined." }
+          - name: topPages
+            label: Top pages
+            label_singular: Page
+            widget: list
+            required: false
+            summary: "{{name}}: {{count}}"
+            hint: "Most-visited pages."
+            fields:
+              - { name: name, label: Page }
+              - { name: count, label: Visitors, widget: number, value_type: int }
+          - name: sections
+            label: Sections reached
+            label_singular: Section
+            widget: list
+            required: false
+            summary: "{{name}}: {{count}} ({{percent}}% of homepage visitors)"
+            hint: "How far down the homepage people scroll."
+            fields:
+              - { name: name, label: Section }
+              - { name: count, label: Visitors, widget: number, value_type: int }
+              - { name: percent, label: "% of homepage visitors", widget: number, value_type: float, required: false }
+          - name: readingTime
+            label: Reading time
+            label_singular: Mark
+            widget: list
+            required: false
+            summary: "{{name}}: {{count}}"
+            hint: "Visitors who kept a page open (and visible) for 30 s, 2 min or 5 min. The suffix is the page."
+            fields:
+              - { name: name, label: Mark }
+              - { name: count, label: Visitors, widget: number, value_type: int }
+          - name: contactClicks
+            label: Contact clicks by type
+            label_singular: Event
+            widget: list
+            required: false
+            summary: "{{name}}: {{count}}"
+            hint: "Which contact route people used."
+            fields:
+              - { name: name, label: Event }
+              - { name: count, label: Visitors, widget: number, value_type: int }
+          - name: referrers
+            label: Referrers
+            label_singular: Source
+            widget: list
+            required: false
+            summary: "{{name}}: {{count}}"
+            hint: "Where visitors came from."
+            fields:
+              - { name: name, label: Source }
+              - { name: count, label: Visitors, widget: number, value_type: int }
+          - name: countries
+            label: Countries
+            label_singular: Country
+            widget: list
+            required: false
+            summary: "{{name}}: {{count}}"
+            hint: "Where visitors are."
+            fields:
+              - { name: name, label: Country }
+              - { name: count, label: Visitors, widget: number, value_type: int }
+
 collections:
   # ─── Career ───────────────────────────────────────────────────────────────
   - name: experience

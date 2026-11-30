@@ -199,6 +199,8 @@ scripts/share-images.ts   # renders a link-preview image per case study
 scripts/headless.ts       # finds Chrome and serves dist/ for the two scripts above
 scripts/pdf-fit.ts        # page counting + auto-fit (tested)
 scripts/ats.ts            # ATS check: reads the PDF back and verifies the text layer (tested)
+scripts/stats-pull.ts     # pulls GoatCounter stats into src/content/stats.json (daily workflow)
+scripts/stats.ts          # summarises the API responses for the CMS (tested)
 scripts/lazy-entry.ts     # build integration: emits the phone stack as a lazy chunk for the inline loader
 .github/workflows/deploy.yml
 ```
@@ -234,6 +236,14 @@ npx lighthouse https://usamaeltmsah.github.io/ --view
 The event title is the page it happened on (`home`, `cv`, `projects-uf-news`).
 
 **Sharing the CV:** share `https://usamaeltmsah.github.io/cv-download/` rather than `/cv.pdf`. A PDF can't run the counter, so opens of a direct PDF link aren't counted; `/cv-download/` counts the visit, then forwards to the PDF. It's `noindex` and left out of the sitemap.
+
+### Visitor stats in the CMS
+
+The CMS has a read-only **Visitor stats** page (`src/content/stats.json`). For the last 7 and 30 days it shows visitors, CV page views and downloads, contact clicks, top pages, how far people scroll, reading time, referrers and countries.
+
+- `.github/workflows/stats.yml` refreshes it every morning at 04:40 UTC, or run it from Actions → Visitor stats → Run workflow. It calls the GoatCounter API (`scripts/stats-pull.ts`), summarises the results (`scripts/stats.ts`, tested) and commits the file if it changed.
+- It needs a repository secret `GOATCOUNTER_TOKEN`: in GoatCounter, open Settings → API, create a key with permission to read statistics, then add it under GitHub → Settings → Secrets and variables → Actions.
+- Stats commits don't redeploy the site, and the site never reads the file. The repository is public, so the numbers are visible on GitHub.
 
 - The site code is `GOATCOUNTER_CODE` in `src/lib/analytics.ts`. Set it to `''` to turn analytics off.
 - `count.js` ignores localhost, so the dev server and the PDF and share-image builds aren't counted.

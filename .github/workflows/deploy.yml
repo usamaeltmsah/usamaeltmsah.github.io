@@ -3,6 +3,7 @@ name: Build & deploy
 on:
   push:
     branches: [main]
+    paths-ignore: [src/content/stats.json] # visitor stats are for the CMS only
   schedule:
     - cron: "17 3 * * *" # daily refresh of GitHub, dev.to and YouTube data
   workflow_dispatch:
