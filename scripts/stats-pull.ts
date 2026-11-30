@@ -16,18 +16,25 @@ const MAX_PAGES = 10;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** GET an API endpoint; the API allows 4 requests a second, so calls are spaced and 429s retried. */
-async function api<T>(path: string, params: Record<string, string | string[]>, attempt = 1): Promise<T> {
+/**
+ * GET an API endpoint; the API allows 4 requests a second, so calls are spaced and 429s retried.
+ * GoatCounter answers 404 "not found" when a range has no recorded data, so that returns `empty`.
+ */
+async function api<T>(path: string, params: Record<string, string | string[]>, empty: T, attempt = 1): Promise<T> {
   const url = new URL(`${site}/api/v0${path}`);
   for (const [k, v] of Object.entries(params)) for (const x of [v].flat()) url.searchParams.append(k, x);
   await sleep(300);
   const res = await fetch(url, { headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' } });
   if (res.status === 429 && attempt < 4) {
     await sleep(Number(res.headers.get('X-Rate-Limit-Reset') ?? 1) * 1000 + 250);
-    return api<T>(path, params, attempt + 1);
+    return api<T>(path, params, empty, attempt + 1);
   }
   if (!res.ok) {
     const body = await res.text();
+    if (res.status === 404 && /"not found"/.test(body)) {
+      console.warn(`[stats] ${path}: no data in ${params.start} to ${params.end}`);
+      return empty;
+    }
     const hint = res.status === 401 ? ' (the API key is wrong)' : res.status === 403 ? ' (the API key lacks permission to read stats)' : '';
     throw new Error(`GoatCounter ${path} returned ${res.status}${hint}: ${body.slice(0, 300)}`);
   }
@@ -39,7 +46,7 @@ async function allHits(range: Record<string, string>): Promise<Hit[]> {
   for (let page = 0; page < MAX_PAGES; page++) {
     const res = await api<{ hits: (Hit & { path_id: number })[]; more: boolean }>('/stats/hits', {
       ...range, limit: '100', exclude_paths: hits.map((h) => String(h.path_id)),
-    });
+    }, { hits: [], more: false });
     hits.push(...res.hits);
     if (!res.more) return hits;
   }
@@ -48,14 +55,14 @@ async function allHits(range: Record<string, string>): Promise<Hit[]> {
 }
 
 const rows = async (page: string, range: Record<string, string>) =>
-  (await api<{ stats: Row[] }>(`/stats/${page}`, { ...range, limit: '10' })).stats;
+  (await api<{ stats: Row[] }>(`/stats/${page}`, { ...range, limit: '10' }, { stats: [] })).stats;
 
 const now = new Date();
 const periods = [];
 for (const { label, days } of PERIODS) {
   const { start, end } = periodRange(now, days);
   const range = { start: start.toISOString(), end: end.toISOString() };
-  const total = await api<{ total: number; total_events: number }>('/stats/total', range);
+  const total = await api<{ total: number; total_events: number }>('/stats/total', range, { total: 0, total_events: 0 });
   periods.push(summarize({
     label, start, end, total: total.total, totalEvents: total.total_events,
     hits: await allHits(range), referrers: await rows('toprefs', range), countries: await rows('locations', range),
