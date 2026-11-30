@@ -1,0 +1,6 @@
+---
+// Cookie-free page counts; count.js skips localhost, so dev servers and the PDF build aren't counted.
+import { GOATCOUNTER_CODE, goatCounterEndpoint } from '../lib/analytics';
+const endpoint = goatCounterEndpoint(GOATCOUNTER_CODE);
+---
+{endpoint && <script is:inline async data-goatcounter={endpoint} src="https://gc.zgo.at/count.js"></script>}

@@ -206,7 +206,7 @@ scripts/lazy-entry.ts     # build integration: emits the phone stack as a lazy c
 ## Performance and agent readiness
 
 - Lighthouse scores 100 in Performance, Accessibility, Best Practices, SEO and Agentic Browsing, on mobile and desktop, for both `/` and `/cv/`.
-- No web fonts, frameworks or trackers. CSS is inlined, and images are responsive WebP.
+- No web fonts or frameworks. CSS is inlined, and images are responsive WebP. The only third-party script is GoatCounter's cookie-free counter (about 3 KB, loaded async).
 - The page loads no JavaScript files up front. A small inline loader fetches the phone stack (with Three.js) only when you scroll near Experience, and only where WebGL works. Everywhere else, and for screen readers and crawlers, the section is a plain list.
 - GitHub Pages serves every file with a 10-minute cache (`max-age=600`) and doesn't allow custom headers. File names under `/_astro/` are content-hashed, so a longer cache would be safe; it would need a CDN in front of Pages.
 - Structured data: JSON-LD `Person`, `ProfilePage` and `WebSite`, all built from the content.
@@ -217,6 +217,14 @@ After design changes, re-check with:
 ```bash
 npx lighthouse https://usamaeltmsah.github.io/ --view
 ```
+
+## Visitor analytics
+
+[GoatCounter](https://usamaeltmsah.goatcounter.com) counts page views on every page, without cookies, so no consent banner is needed. Clicks on the CV PDF and JSON download buttons are recorded as the events `download-cv` and `download-json`; the event title says which button was used.
+
+- The site code is `GOATCOUNTER_CODE` in `src/lib/analytics.ts`. Set it to `''` to turn analytics off.
+- `count.js` ignores localhost, so the dev server and the PDF and share-image builds aren't counted.
+- To skip your own visits, open `https://usamaeltmsah.github.io/#toggle-goatcounter` once in each browser you use.
 
 ## Troubleshooting
 

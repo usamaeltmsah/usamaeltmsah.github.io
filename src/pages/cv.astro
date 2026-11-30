@@ -6,6 +6,7 @@ import '@fontsource/inter/latin-600.css';
 import '@fontsource/inter/latin-700.css';
 import { getResume, range, fmtDate, SITE } from '../lib/data';
 import { plainText } from '../lib/plain-text';
+import Analytics from '../components/Analytics.astro';
 
 const resume = await getResume();
 const b = resume.basics;
@@ -38,6 +39,7 @@ const plain = plainText;
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/json" href="/resume.json" title="JSON Resume">
 <meta name="color-scheme" content="light">
+<Analytics />
 <style is:global>
 /* One column, standard headings, no photo, icons, tables or text boxes: the layout resume
    screeners parse most reliably. For people: 10pt body text, a clear heading rhythm, and dates
@@ -108,8 +110,8 @@ h2{font-size:10.8pt;font-weight:700;color:var(--ink);text-transform:uppercase;ma
 <body>
 <nav class="bar" aria-label="CV actions">
   <a href="/">← Portfolio</a>
-  <a href="/resume.json" download="usama-fouad-resume.json">JSON</a>
-  <a class="p" href="/cv.pdf" download="Usama-Fouad-CV.pdf">Download PDF</a>
+  <a href="/resume.json" download="usama-fouad-resume.json" data-goatcounter-click="download-json" data-goatcounter-title="JSON resume (CV page)">JSON</a>
+  <a class="p" href="/cv.pdf" download="Usama-Fouad-CV.pdf" data-goatcounter-click="download-cv" data-goatcounter-title="CV PDF (CV page)">Download PDF</a>
 </nav>
 <main class="sheet">
   <header>
