@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
-import { GOATCOUNTER_CODE } from '../src/lib/analytics.ts';
+import { GOATCOUNTER_CODE, shareLinks } from '../src/lib/analytics.ts';
 import { statsSchema } from '../src/lib/schemas.ts';
 import { periodRange, summarize, type Hit, type Row } from './stats.ts';
 
@@ -14,7 +14,8 @@ if (!GOATCOUNTER_CODE) throw new Error('GOATCOUNTER_CODE in src/lib/analytics.ts
 const site = `https://${GOATCOUNTER_CODE}.goatcounter.com`;
 const PERIODS = [{ label: 'Last 7 days', days: 7 }, { label: 'Last 30 days', days: 30 }];
 const MAX_PAGES = 10;
-const ownHost = new URL(JSON.parse(readFileSync(join(import.meta.dirname, '../src/content/profile.json'), 'utf8')).url).host;
+const siteUrl: string = JSON.parse(readFileSync(join(import.meta.dirname, '../src/content/profile.json'), 'utf8')).url;
+const ownHost = new URL(siteUrl).host;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -71,7 +72,7 @@ for (const { label, days } of PERIODS) {
   }));
 }
 
-const stats = statsSchema.parse({ updated: now.toISOString().replace(/\.\d+Z$/, 'Z'), dashboard: site, periods });
+const stats = statsSchema.parse({ updated: now.toISOString().replace(/\.\d+Z$/, 'Z'), dashboard: site, shareLinks: shareLinks(siteUrl), periods });
 const file = join(import.meta.dirname, '../src/content/stats.json');
 writeFileSync(file, `${JSON.stringify(stats, null, 2)}\n`);
 console.log(`[stats] wrote ${file}: ${periods.map((p) => `${p.label}: ${p.visitors} visitors`).join(', ')}`);

@@ -196,6 +196,11 @@ const statPeriod = z.object({
   cvViews: z.int().min(0),
   cvDownloads: z.int().min(0),
   contacts: z.int().min(0),
+  /** Average visible time per page view, from the visit-<bucket> events; approximate. */
+  averageTimeOnPage: z.string().default(''),
+  averageTimeOnPageSeconds: z.int().min(0).default(0),
+  pageViewsTimed: z.int().min(0).default(0),
+  visitLengths: z.array(statRow).default([]),
   topPages: z.array(statRow).default([]),
   sections: z.array(statRow).default([]),
   readingTime: z.array(statRow).default([]),
@@ -208,6 +213,8 @@ const statPeriod = z.object({
 export const statsSchema = z.object({
   updated: z.union([z.literal(''), z.iso.datetime()]).default(''),
   dashboard: url,
+  /** Links tagged with ?ref= for each outreach channel. */
+  shareLinks: z.array(z.object({ name: text, url: z.url() })).default([]),
   periods: z.array(statPeriod).default([]),
 });
 export type Stats = z.infer<typeof statsSchema>;

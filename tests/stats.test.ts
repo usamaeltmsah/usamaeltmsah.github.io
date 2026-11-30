@@ -22,6 +22,8 @@ const input = (over: Partial<PeriodInput> = {}): PeriodInput => ({
     { path: 'contact-email', event: true, count: 2 },
     { path: 'outbound-upwork', event: true, count: 3 },
     { path: 'outbound-github', event: true, count: 9 },
+    { path: 'visit-0-10s', event: true, count: 6 },
+    { path: 'visit-1-2m', event: true, count: 2 },
   ],
   ownHost: 'usamaeltmsah.github.io',
   referrers: [{ name: 'linkedin.com', count: 7 }, { name: 'Google', count: 9 }, { name: 'none', count: 0 }, { name: 'usamaeltmsah.github.io/cv', count: 13 }, { name: 'usamaeltmsah.github.io', count: 1 }],
@@ -72,9 +74,14 @@ describe('summarize', () => {
     expect(r.countries).toEqual([{ name: 'Unknown', count: 2 }]);
   });
 
+  it('averages time on a page from the visit-length buckets', () => {
+    expect(s).toMatchObject({ averageTimeOnPage: '26s', averageTimeOnPageSeconds: 26, pageViewsTimed: 8 });
+    expect(s.visitLengths).toEqual([{ name: '0-10s', count: 6, percent: 75 }, { name: '1-2m', count: 2, percent: 25 }]);
+  });
+
   it('handles a period with no traffic', () => {
     const empty = summarize(input({ total: 0, totalEvents: 0, hits: [], referrers: [], countries: [] }));
-    expect(empty).toMatchObject({ visitors: 0, cvViews: 0, cvDownloads: 0, contacts: 0, sections: [], topPages: [] });
+    expect(empty).toMatchObject({ visitors: 0, cvViews: 0, cvDownloads: 0, contacts: 0, sections: [], topPages: [], averageTimeOnPage: '', visitLengths: [] });
   });
 
   it('produces data the CMS schema accepts', () => {

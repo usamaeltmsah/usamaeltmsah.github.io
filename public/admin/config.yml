@@ -132,11 +132,21 @@ singletons:
     fields:
       - { name: updated, label: Last updated, hint: "Pulled from GoatCounter every morning (about 04:40 UTC) by the Visitor stats GitHub Action. Read-only here." }
       - { name: dashboard, label: Full dashboard, hint: "Open it for charts, browsers, screen sizes and more." }
+      - name: shareLinks
+        label: Links to share
+        label_singular: Link
+        widget: list
+        required: false
+        summary: "{{name}}: {{url}}"
+        hint: "Use these instead of the plain address, e.g. on your Upwork profile and in proposals. Visits then show up under Referrers as upwork, linkedin and so on."
+        fields:
+          - { name: name, label: Where }
+          - { name: url, label: Link }
       - name: periods
         label: Periods
         label_singular: Period
         widget: list
-        summary: "{{label}}: {{visitors}} visitors, {{contacts}} contact clicks, {{cvDownloads}} CV downloads"
+        summary: "{{label}}: {{visitors}} visitors, avg. {{averageTimeOnPage}} on a page, {{contacts}} contact clicks, {{cvDownloads}} CV downloads"
         fields:
           - { name: label, label: Period }
           - { name: start, label: From }
@@ -145,6 +155,20 @@ singletons:
           - { name: cvViews, label: CV page views, widget: number, value_type: int, hint: "Visitors to /cv/ and /cv-download/." }
           - { name: cvDownloads, label: CV downloads, widget: number, value_type: int, hint: "Clicks on a Download CV button." }
           - { name: contacts, label: Contact clicks, widget: number, value_type: int, hint: "Email, Copy email, Hire me, LinkedIn and Upwork clicks combined." }
+          - { name: averageTimeOnPage, label: Average time on a page, required: false, hint: "How long a page stayed open and visible, averaged over every visitor. Approximate: each page view is sent as a range (e.g. 1-2m) and averaged from the middle of each range." }
+          - { name: averageTimeOnPageSeconds, label: Average time on a page (seconds), widget: number, value_type: int, required: false }
+          - { name: pageViewsTimed, label: Page views timed, widget: number, value_type: int, required: false, hint: "How many page views the average is based on." }
+          - name: visitLengths
+            label: Time on a page
+            label_singular: Range
+            widget: list
+            required: false
+            summary: "{{name}}: {{count}} ({{percent}}%)"
+            hint: "How long pages stayed visible, shortest first."
+            fields:
+              - { name: name, label: Range }
+              - { name: count, label: Page views, widget: number, value_type: int }
+              - { name: percent, label: "% of timed page views", widget: number, value_type: float, required: false }
           - name: topPages
             label: Top pages
             label_singular: Page

@@ -1,5 +1,5 @@
 // Turns GoatCounter API responses into the summary the CMS shows (src/content/stats.json).
-import { CONTACT_EVENTS } from '../src/lib/analytics.ts';
+import { CONTACT_EVENTS, VISIT_BUCKETS, averageVisitSeconds, formatDuration } from '../src/lib/analytics.ts';
 import type { StatPeriod } from '../src/lib/schemas.ts';
 
 /** A path or event row from GET /stats/hits. */
@@ -50,6 +50,9 @@ export function summarize(p: PeriodInput): StatPeriod {
     [...events].filter(([name]) => keep(name)).map(([name, count]) => ({ name, count }));
   const home = pages.filter((h) => bare(h.path) === '/').reduce((n, h) => n + h.count, 0);
   const contactClicks = top(eventRows((n) => CONTACT_EVENTS.includes(n)), CONTACT_EVENTS.length);
+  const lengths = new Map(VISIT_BUCKETS.map((b) => [b.label, events.get(`visit-${b.label}`) ?? 0]));
+  const timed = [...lengths.values()].reduce((n, c) => n + c, 0);
+  const avg = averageVisitSeconds(lengths);
 
   return {
     label: p.label,
@@ -59,6 +62,11 @@ export function summarize(p: PeriodInput): StatPeriod {
     cvViews: pages.filter((h) => CV_PATHS.includes(bare(h.path))).reduce((n, h) => n + h.count, 0),
     cvDownloads: events.get('download-cv') ?? 0,
     contacts: contactClicks.reduce((n, r) => n + r.count, 0),
+    averageTimeOnPage: timed > 0 ? formatDuration(avg) : '',
+    averageTimeOnPageSeconds: avg,
+    pageViewsTimed: timed,
+    // In bucket order (shortest first) rather than by count, so it reads as a distribution.
+    visitLengths: VISIT_BUCKETS.map((b) => ({ name: b.label, count: lengths.get(b.label)!, percent: pct(lengths.get(b.label)!, timed) })).filter((r) => r.count > 0),
     topPages: top(pages.map((h) => ({ name: h.path, count: h.count }))),
     // Share of homepage visitors who reached each section.
     sections: top(eventRows((n) => n.startsWith('section-')), 20)

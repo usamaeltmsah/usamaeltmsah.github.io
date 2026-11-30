@@ -234,6 +234,7 @@ npx lighthouse https://usamaeltmsah.github.io/ --view
 |---|---|
 | `section-<id>` | A homepage section (`work`, `experience`, `resume`, `contact`…) first reaches the top three quarters of the screen |
 | `time-30s-<page>`, `time-2m-<page>`, `time-5m-<page>` | The page has been visible that long (time in a background tab doesn't count) |
+| `visit-0-10s`, `visit-10-30s`, `visit-30-60s`, `visit-1-2m`, `visit-2-5m`, `visit-5-10m`, `visit-10m-plus` | Sent once per page view, the first time it's hidden (tab switch, close or navigation): how long the page was visible |
 | `contact-email`, `contact-copy-email`, `cta-hire-me` | The email link, the Copy email button, or a link to `#contact` is clicked |
 | `outbound-linkedin`, `outbound-upwork`, `outbound-github`… | A profile link is clicked |
 
@@ -241,9 +242,13 @@ The event title is the page it happened on (`home`, `cv`, `projects-uf-news`).
 
 **Sharing the CV:** share `https://usamaeltmsah.github.io/cv-download/` rather than `/cv.pdf`. A PDF can't run the counter, so opens of a direct PDF link aren't counted; `/cv-download/` counts the visit, then forwards to the PDF. It's `noindex` and left out of the sitemap.
 
+**Tracking channels:** add `?ref=<channel>` to links you share, e.g. `https://usamaeltmsah.github.io/?ref=upwork` on your Upwork profile or `/cv-download/?ref=linkedin` in a LinkedIn post. GoatCounter reads `ref` (and `utm_source`, `src`, `source`) as the referrer, so the channel shows under Referrers, while the canonical link keeps the counted page path clean. The CMS stats page lists ready-made links for each channel in `CHANNELS` (`src/lib/analytics.ts`).
+
 ### Visitor stats in the CMS
 
-The CMS has a read-only **Visitor stats** page (`src/content/stats.json`). For the last 7 and 30 days it shows visitors, CV page views and downloads, contact clicks, top pages, how far people scroll, reading time, referrers and countries.
+The CMS has a read-only **Visitor stats** page (`src/content/stats.json`). For the last 7 and 30 days it shows visitors, average time on a page, CV page views and downloads, contact clicks, top pages, how far people scroll, reading time, referrers and countries, plus the tagged links to share.
+
+The average time on a page is approximate: each page view reports a range (`visit-1-2m`), the average uses the middle of each range (15 minutes for "10m-plus"), and GoatCounter counts visitors rather than page views, so one person viewing three short pages may add one to `0-10s`, not three.
 
 - `.github/workflows/stats.yml` refreshes it every morning at 04:40 UTC, or run it from Actions → Visitor stats → Run workflow. It calls the GoatCounter API (`scripts/stats-pull.ts`), summarises the results (`scripts/stats.ts`, tested) and commits the file if it changed.
 - It needs a repository secret `GOATCOUNTER_TOKEN`: in GoatCounter, open Settings → API, create a key with permission to read statistics, then add it under GitHub → Settings → Secrets and variables → Actions.

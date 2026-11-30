@@ -1,6 +1,6 @@
 // Cookie-free engagement events for GoatCounter: sections reached, visible reading time and
 // contact clicks. Each is sent at most once per page view.
-import { READ_TIME_MARKS, contactEvent, pageKey } from '../lib/analytics';
+import { READ_TIME_MARKS, contactEvent, pageKey, visitBucket } from '../lib/analytics';
 
 interface GoatCounter { count?: (vars: { path: string; title?: string; event: boolean }) => void }
 declare global { interface Window { goatcounter?: GoatCounter } }
@@ -41,15 +41,25 @@ if (sections.length && 'IntersectionObserver' in window) {
   sections.forEach((s) => seen.observe(s));
 }
 
-// 2. Reading time: only seconds while the tab is visible count.
-let visible = 0;
+// 2. Reading time: only time while the tab is visible counts.
+let visibleMs = 0;
+let visibleSince = document.visibilityState === 'visible' ? performance.now() : -1;
+const visibleSeconds = () => (visibleMs + (visibleSince >= 0 ? performance.now() - visibleSince : 0)) / 1000;
+
 const marks = [...READ_TIME_MARKS];
 const tick = setInterval(() => {
-  if (document.visibilityState !== 'visible') return;
-  visible += 5;
-  while (marks.length && visible >= marks[0].seconds) send(`time-${marks.shift()!.label}-${page}`);
+  while (marks.length && visibleSeconds() >= marks[0].seconds) send(`time-${marks.shift()!.label}-${page}`);
   if (!marks.length) clearInterval(tick);
 }, 5000);
+
+// Visit length: one visit-<bucket> event per page view, sent the first time the page is hidden
+// (tab switch, app switch, close or navigation). count.js uses sendBeacon, which survives unload.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') { visibleSince = performance.now(); return; }
+  if (visibleSince >= 0) visibleMs += performance.now() - visibleSince;
+  visibleSince = -1;
+  send(`visit-${visitBucket(visibleSeconds())}`);
+});
 
 // 3. Contact clicks; download buttons are already counted by data-goatcounter-click.
 document.addEventListener('click', (ev) => {

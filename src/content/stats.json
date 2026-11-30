@@ -1,6 +1,48 @@
 {
   "updated": "2026-11-30T07:07:03Z",
   "dashboard": "https://usamaeltmsah.goatcounter.com",
+  "shareLinks": [
+    {
+      "name": "Upwork (profile and proposals): portfolio",
+      "url": "https://usamaeltmsah.github.io/?ref=upwork"
+    },
+    {
+      "name": "Upwork (profile and proposals): CV",
+      "url": "https://usamaeltmsah.github.io/cv-download/?ref=upwork"
+    },
+    {
+      "name": "LinkedIn: portfolio",
+      "url": "https://usamaeltmsah.github.io/?ref=linkedin"
+    },
+    {
+      "name": "LinkedIn: CV",
+      "url": "https://usamaeltmsah.github.io/cv-download/?ref=linkedin"
+    },
+    {
+      "name": "GitHub profile: portfolio",
+      "url": "https://usamaeltmsah.github.io/?ref=github"
+    },
+    {
+      "name": "GitHub profile: CV",
+      "url": "https://usamaeltmsah.github.io/cv-download/?ref=github"
+    },
+    {
+      "name": "Email signature: portfolio",
+      "url": "https://usamaeltmsah.github.io/?ref=email"
+    },
+    {
+      "name": "Email signature: CV",
+      "url": "https://usamaeltmsah.github.io/cv-download/?ref=email"
+    },
+    {
+      "name": "WhatsApp: portfolio",
+      "url": "https://usamaeltmsah.github.io/?ref=whatsapp"
+    },
+    {
+      "name": "WhatsApp: CV",
+      "url": "https://usamaeltmsah.github.io/cv-download/?ref=whatsapp"
+    }
+  ],
   "periods": [
     {
       "label": "Last 7 days",
