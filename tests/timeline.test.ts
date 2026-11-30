@@ -23,7 +23,7 @@ const project = (id: string, experience: string, over: Partial<Content['projects
 const content: Content = {
   profile: {
     name: 'Ada', label: 'iOS Developer', headline: '', image: '', email: 'a@b.co', phone: '', url: 'https://example.com/',
-    availability: '', summary: '', location: { city: 'Cairo', countryCode: 'EG', region: '' }, stats: [], profiles: [],
+    availability: '', summary: '', location: { city: 'Cairo', countryCode: 'EG', region: '' }, stats: [], process: [], faq: [], profiles: [],
   },
   skills: {
     technical: [
@@ -59,7 +59,18 @@ describe('buildTimeline', () => {
   const role = (id: string) => t.roles.find((r) => r.id === id)!;
 
   it('puts current roles first, then newest, across jobs, volunteering and education', () => {
-    expect(t.roles.map((r) => r.id)).toEqual(['corp', 'market', 'old', 'club', 'education-0']);
+    expect(t.roles.map((r) => r.id)).toEqual(['corp', 'market', 'side-projects', 'old', 'club', 'education-0']);
+  });
+
+  it('gives public projects outside any job a Side projects phone, never marked current', () => {
+    expect(role('side-projects')).toMatchObject({
+      kind: 'Side projects', title: 'Side projects', org: 'Open source', current: false, year: 2022, dates: '2022 – Present', projects: ['side'],
+    });
+  });
+
+  it('leaves private projects outside any job off the Side projects phone', () => {
+    const r = buildResume({ ...content, projects: [project('secret', '', { private: true })] }, '2026-11-04');
+    expect(buildTimeline(r, NOW).roles.map((x) => x.id)).not.toContain('side-projects');
   });
 
   it('labels each role for the phone', () => {

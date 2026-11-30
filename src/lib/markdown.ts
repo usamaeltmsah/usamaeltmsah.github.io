@@ -23,6 +23,8 @@ export function resumeMarkdown(resume: Resume) {
   if (resume.awards.length || resume.certificates.length) {
     out.push('## Awards & certificates', ...resume.awards.map((a) => `- ${a.title}, ${a.awarder}: ${a.summary}`), ...resume.certificates.map((c) => `- ${link(c.name, c.url)}, ${c.issuer}`), '');
   }
+  if (resume.process.length) out.push('## How I work', ...resume.process.map((s, i) => `${i + 1}. **${s.title}**: ${s.text}`), '');
+  if (resume.faq.length) out.push('## Questions clients ask', ...resume.faq.flatMap((f) => [`**${f.question}**`, f.answer, '']));
   out.push('## Skills', ...resume.skills.map((s) => `- ${s.name}: ${s.keywords.join(', ')}`), '');
   out.push('## Soft skills', ...resume.softSkills.map((s) => `- **${s.name}**: ${s.description}`), '');
   out.push('## Languages', resume.languages.map((l) => `${l.language} (${l.fluency})`).join(', '), '');

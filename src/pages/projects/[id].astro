@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { getResume, screenshot, SITE } from '../../lib/data';
 import { caseStudies, caseStudyPath, neighbours, paragraphs, shareImagePath, type CaseStudyProject } from '../../lib/case-study';
@@ -16,6 +16,8 @@ const resume = await getResume();
 const b = resume.basics;
 const cs = p.caseStudy;
 const shot = screenshot(p.image);
+// The screenshot doubles as the clip's poster, shown until the video can play.
+const poster = cs.clip && shot ? (await getImage({ src: shot, width: 520, format: 'webp' })).src : undefined;
 const gallery = cs.gallery.map((g) => screenshot(g)).filter((g) => g !== undefined);
 const path = caseStudyPath(p.id);
 const year = new Date().getFullYear();
@@ -53,7 +55,7 @@ const entity = {
 <main id="main" class="wrap cs" style={`--c:${p.color}`}>
   <a class="back tlink" href={`/#project-${p.id}`}>← Back to selected work</a>
 
-  <section class={`cs-hero${shot ? '' : ' no-shot'}`} aria-labelledby="h1">
+  <section class={`cs-hero${shot || cs.clip ? '' : ' no-shot'}`} aria-labelledby="h1">
     <div>
       <span class="kicker">Case study{p.period && ` · ${p.period}`}</span>
       <h1 id="h1">{p.name}</h1>
@@ -68,7 +70,9 @@ const entity = {
         {p.demo && <a class="btn" href={p.demo} target="_blank" rel="noopener">Watch the demo ↗</a>}
       </div>
     </div>
-    {shot && <div class="mini-phone"><Image src={shot} alt={`${p.name} screenshot`} widths={[260, 520]} sizes="260px" loading="eager" fetchpriority="high" /></div>}
+    {cs.clip
+      ? <div class="mini-phone"><video src={cs.clip} poster={poster} autoplay muted loop playsinline preload="metadata" aria-label={`${p.name} demo, no sound`} data-clip></video></div>
+      : shot && <div class="mini-phone"><Image src={shot} alt={`${p.name} screenshot`} widths={[260, 520]} sizes="260px" loading="eager" fetchpriority="high" /></div>}
   </section>
 
   <article class="cs-body">
@@ -112,6 +116,8 @@ const entity = {
 </footer>
 
 <script is:inline>
+// Respect reduced motion: no autoplay, but the clip stays playable with controls.
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[data-clip]').forEach(function(v){v.removeAttribute('autoplay');v.pause();v.controls=true});
 document.getElementById('theme').addEventListener('click',function(){
   var root=document.documentElement,dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';
   root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}
@@ -127,6 +133,7 @@ document.getElementById('theme').addEventListener('click',function(){
 .cs-hero::before{content:"";position:absolute;right:-120px;top:-60px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 30%,transparent),transparent);pointer-events:none;z-index:-1}
 .cs-hero .lead{margin-top:18px}
 .cs-hero .mini-phone{width:260px}
+.mini-phone video{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:28px;background:#000}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin-top:28px;max-width:36em}
 .facts div{display:contents}
 .facts dt{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-top:4px}

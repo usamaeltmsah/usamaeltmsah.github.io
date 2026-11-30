@@ -11,8 +11,10 @@ interface Props {
   ogImage?: string; ogImageAlt?: string;
   /** Extra schema.org nodes for this page; the page's mainEntity when given. */
   entity?: Record<string, unknown>;
+  /** Further schema.org nodes for the page, e.g. a FAQPage. */
+  nodes?: Record<string, unknown>[];
 }
-const { title, description, path = '/', noindex = false, jsonld = true, pageType = 'ProfilePage', ogType = 'profile', ogImage = '/og.png', ogImageAlt, entity } = Astro.props;
+const { title, description, path = '/', noindex = false, jsonld = true, pageType = 'ProfilePage', ogType = 'profile', ogImage = '/og.png', ogImageAlt, entity, nodes = [] } = Astro.props;
 const resume = await getResume();
 const b = resume.basics;
 const url = SITE + path;
@@ -23,6 +25,7 @@ const ld = {
     { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: b.name, inLanguage: 'en', publisher: { '@id': `${SITE}/#me` } },
     { '@type': pageType, '@id': `${url}#page`, url, name: title, isPartOf: { '@id': `${SITE}/#site` }, mainEntity: entity ? { '@id': entity['@id'] } : { '@id': `${SITE}/#me` }, dateModified: resume.meta.lastModified },
     ...(entity ? [entity] : []),
+    ...nodes,
     {
       '@type': 'Person', '@id': `${SITE}/#me`, name: b.name, jobTitle: b.label, description: b.summary, url: `${SITE}/`,
       email: `mailto:${b.email}`, image: `${SITE}/og.png`,

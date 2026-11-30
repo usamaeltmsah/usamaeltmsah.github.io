@@ -2,7 +2,7 @@ import { caseStudyPath } from './case-study';
 import { byRecency, range, type Resume } from './resume';
 import type { experienceTypes } from './schemas';
 
-export type Kind = (typeof experienceTypes)[number] | 'Volunteering' | 'Education';
+export type Kind = (typeof experienceTypes)[number] | 'Volunteering' | 'Education' | 'Side projects';
 
 export type TimelineProject = {
   id: string; name: string; period: string; description: string; highlights: string[];
@@ -64,6 +64,22 @@ export function skillsFor(text: string[], projects: TimelineProject[], groups: R
     .filter((g) => g.keywords.length > 0);
 }
 
+/**
+ * Public projects not tied to a job get a phone of their own, so their case studies are
+ * reachable from the stack. It runs from the earliest project year to now.
+ */
+function sideProjects(r: Resume) {
+  const own = r.projects.filter((p) => !p.private && !p.at);
+  const years = own.map((p) => p.period.slice(0, 4)).filter((y) => /^\d{4}$/.test(y)).sort();
+  if (own.length === 0 || years.length === 0) return [];
+  return [{
+    id: 'side-projects', title: 'Side projects', org: 'Open source', kind: 'Side projects' as const,
+    startDate: years[0], endDate: '',
+    summary: 'Open-source iOS apps I build on my own time. Open one to read how I built it.',
+    highlights: [], image: '', courses: [], projects: own.map((p) => p.id),
+  }];
+}
+
 /** Jobs, volunteering and education as one list for the phone stack: current roles first, then newest. */
 export function buildTimeline(r: Resume, now: Date): Timeline {
   const projects: TimelineProject[] = r.projects.map((p) => ({
@@ -86,6 +102,7 @@ export function buildTimeline(r: Resume, now: Date): Timeline {
       id: v.id, title: v.position, org: shortName(v.organization), kind: 'Volunteering' as const, startDate: v.startDate, endDate: v.endDate,
       summary: v.summary, highlights: v.highlights, image: v.image || activityImage(v.activities), courses: [], projects: [],
     })),
+    ...sideProjects(r),
     ...r.education.map((e, i) => ({
       id: `education-${i}`, title: e.studyType, org: shortName(e.institution), kind: 'Education' as const, startDate: e.startDate, endDate: e.endDate,
       summary: [e.area, e.score].filter(Boolean).join(' · '), highlights: [], image: '', courses: e.courses, projects: [],
@@ -97,7 +114,7 @@ export function buildTimeline(r: Resume, now: Date): Timeline {
     return {
       ...d,
       highlights: d.highlights.slice(0, 3),
-      current: endDate === '',
+      current: endDate === '' && d.kind !== 'Side projects',
       year: +startDate.slice(0, 4),
       dates: range(startDate, endDate),
       duration: duration(startDate, endDate, now),

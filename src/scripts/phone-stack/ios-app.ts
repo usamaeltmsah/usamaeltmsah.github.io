@@ -199,7 +199,7 @@ export function createApp(role: TimelineRole, data: Timeline, tint: string): Pho
 
   function projectsPage() {
     scopedTitle('Projects');
-    group(`At ${role.org}`, own.map(projectRow));
+    group(role.kind === 'Side projects' ? 'My apps' : `At ${role.org}`, own.map(projectRow));
   }
 
   function projectPage(p: TimelineProject) {

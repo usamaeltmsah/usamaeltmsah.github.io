@@ -72,6 +72,17 @@ singletons:
         fields:
           - { name: title, label: Step, hint: "Two to four words, e.g. Ship to the App Store." }
           - { name: text, label: What happens, widget: text, hint: "One or two sentences, from the client's side." }
+      - name: faq
+        label: Client FAQ
+        label_singular: Question
+        widget: list
+        required: false
+        max: 8
+        summary: "{{question}}"
+        hint: "Questions clients ask before hiring you, shown on the homepage after How I work. Don't mention prices or rates. Leave empty to hide the section."
+        fields:
+          - { name: question, label: Question }
+          - { name: answer, label: Answer, widget: text, hint: "Two or three sentences at most." }
       - name: profiles
         label: Social profiles
         label_singular: Profile
@@ -360,6 +371,7 @@ collections:
       - { name: challenge, label: "Case study: the tricky part", widget: text, required: false, hint: "One hard problem and how you solved it. Hiring managers read this section most." }
       - { name: outcome, label: "Case study: the result", widget: text, required: false, hint: "What works now and what you learned. Only numbers you can share." }
       - { name: gallery, label: "Case study: more screenshots", widget: image, multiple: true, required: false, hint: "Portrait simulator screenshots, at least 700px wide (Cmd+S in the Simulator)." }
+      - { name: clip, label: "Case study: demo clip", widget: file, required: false, media_folder: /public/media/clips, public_folder: /media/clips, accept: "video/mp4,video/webm", hint: "A 5–15 second portrait screen recording, MP4 or WebM, under 6 MB, with no sound. It plays on a loop in the phone on the case study page. Record with: xcrun simctl io booted recordVideo clip.mp4" }
 
   - name: activities
     label: Activities

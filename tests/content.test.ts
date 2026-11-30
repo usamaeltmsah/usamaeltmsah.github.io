@@ -1,9 +1,11 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { folders, relations, singletons } from '../src/lib/schemas';
 
 const root = join(import.meta.dirname, '..', 'src');
+/** Clips autoplay on the case study page, so they stay small. */
+const MAX_CLIP_BYTES = 6 * 1024 * 1024;
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const imageExists = (name: string) => !name || existsSync(join(root, 'assets', 'images', name.split('/').pop()!));
 
@@ -23,8 +25,13 @@ describe.each(Object.entries(folders))('collection %s', (name, schema) => {
   it.each(files)('%s matches its schema and its images exist', (file) => {
     const result = schema.safeParse(read(join(dir, file)));
     expect(result.error?.issues ?? []).toEqual([]);
-    const { image = '', gallery = [] } = result.data as { image?: string; gallery?: string[] };
+    const { image = '', gallery = [], clip = '' } = result.data as { image?: string; gallery?: string[]; clip?: string };
     for (const name of [image, ...gallery]) expect(imageExists(name), `missing image ${name}`).toBe(true);
+    if (clip) {
+      const file = join(root, '..', 'public', clip);
+      expect(existsSync(file), `missing clip ${clip}`).toBe(true);
+      expect(statSync(file).size, `${clip} is over 6 MB; shorten or compress it`).toBeLessThanOrEqual(MAX_CLIP_BYTES);
+    }
   });
 });
 

@@ -95,6 +95,7 @@ export function buildResume(c: Content, lastModified: string) {
     },
     stats: p.stats,
     process: p.process,
+    faq: p.faq,
     work: jobs.map((j) => ({
       id: j.id, name: j.company, position: j.position, type: j.type, url: j.url, location: j.location,
       startDate: j.startDate, endDate: j.endDate, summary: j.summary, highlights: j.highlights,
@@ -155,7 +156,7 @@ export type Resume = ReturnType<typeof buildResume>;
 /** The case study for a project, or null when it has no write-up. Private client work never gets one. */
 function caseStudyOf(x: Content['projects'][number]) {
   if (x.private || !x.problem) return null;
-  return { problem: x.problem, approach: x.approach, challenge: x.challenge, outcome: x.outcome, gallery: x.gallery };
+  return { problem: x.problem, approach: x.approach, challenge: x.challenge, outcome: x.outcome, gallery: x.gallery, clip: x.clip };
 }
 
 /**
@@ -163,7 +164,7 @@ function caseStudyOf(x: Content['projects'][number]) {
  * work[].type), which the schema allows, and drops presentation-only fields.
  */
 export function toJsonResume(r: Resume) {
-  const { stats: _stats, process: _process, testimonials: _testimonials, ...rest } = r;
+  const { stats: _stats, process: _process, faq: _faq, testimonials: _testimonials, ...rest } = r;
   return {
     $schema: 'https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json',
     ...rest,

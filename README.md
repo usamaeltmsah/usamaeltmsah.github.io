@@ -82,6 +82,24 @@ Write what the code really does, and only use numbers you can share. Hiring mana
 
 **Profile → How I work** holds the steps shown in the homepage section of the same name, after Client feedback (up to six, in order). Write them from the client's side and keep each to one or two sentences. Remove every step to hide the section.
 
+### Client FAQ
+
+**Profile → Client FAQ** holds up to eight questions shown after How I work, as an expandable list, and as `FAQPage` structured data. The first one starts open. Keep answers to two or three sentences and never mention prices or rates.
+
+### Side projects phone
+
+Public projects that aren't linked to a job (no **Experience** set) appear together on a **Side projects** phone in the Experience stack, labelled **Apps** on the year rail. Opening one shows its details and, when it has a case study, a **Read case study** row.
+
+### Demo clips
+
+Upload a short screen recording under **Case study: demo clip** on a project (MP4 or WebM, under 6 MB; the tests enforce the limit). It plays muted and on a loop in the phone on the case study page, with the screenshot as its poster. With reduced motion turned on it doesn't autoplay and shows controls instead. To record one, run the app in the Simulator, then:
+
+```bash
+xcrun simctl io booted recordVideo --codec=h264 clip.mp4
+```
+
+Press Ctrl+C to stop. To shrink it: `ffmpeg -i clip.mp4 -vf scale=590:-2 -an -crf 28 small.mp4`.
+
 ### Private client projects
 
 Tick **Private client work** on a project to show it under **Client work** on the site and with a "Client work" label on the CV, with no links. Describe what you built, not who you built it for: no client or app names, no confidential numbers, no screenshots. Only list engagements that lasted more than a month, and never mention earnings or rates (a test blocks money amounts in all content).

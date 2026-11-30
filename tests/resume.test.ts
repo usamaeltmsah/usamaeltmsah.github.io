@@ -43,6 +43,7 @@ const content: Content = {
     name: 'Ada', label: 'iOS Developer', headline: 'Hi', image: '', email: 'a@b.co', phone: '', url: 'https://example.com/',
     availability: '', summary: 'Summary', location: { city: 'Cairo', countryCode: 'EG', region: '' },
     stats: [{ value: '1', label: 'stat' }], profiles: [],
+    process: [{ title: 'Scope', text: 'Plan.' }], faq: [{ question: 'Q?', answer: 'A.' }],
   },
   skills: { technical: [{ name: 'UI', keywords: ['SwiftUI'] }], soft: [{ name: 'Ownership', description: 'x' }], languages: [], interests: [] },
   experience: [job('old', 'Old Co', 'Full-time', '2019-01', '2020-01'), job('market', 'Upwork', 'Freelance', '2022-01', '')],
@@ -129,6 +130,8 @@ describe('toJsonResume', () => {
 
   it('drops presentation-only fields', () => {
     expect(json).not.toHaveProperty('stats');
+    expect(json).not.toHaveProperty('process');
+    expect(json).not.toHaveProperty('faq');
     expect(json.projects[0]).not.toHaveProperty('featured');
     expect(json.projects[0]).not.toHaveProperty('color');
     expect(json.projects[0]).not.toHaveProperty('onCv');

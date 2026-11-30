@@ -20,6 +20,10 @@ const current = resume.work[0];
 const tech = [...new Set(resume.skills.flatMap((s) => s.keywords))];
 const langColors: Record<string, string> = { Swift: '#F05138', Ruby: '#CC342D', Python: '#3572A5', 'Jupyter Notebook': '#DA5B0B', PHP: '#4F5D95', Java: '#B07219', C: '#555555', R: '#198CE7', 'C#': '#178600', CSS: '#663399', HTML: '#E34C26', JavaScript: '#F1E05A', TypeScript: '#3178C6' };
 const year = new Date().getFullYear();
+const faqLd = resume.faq.length ? [{
+  '@type': 'FAQPage', '@id': `${b.url.replace(/\/$/, '')}/#faq`,
+  mainEntity: resume.faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+}] : [];
 
 // The phone stack draws photos and screenshots on canvases, so it gets optimized URLs, not <img> tags
 const phoneImage = async (name: string, find = img) => {
@@ -34,7 +38,7 @@ const phoneData = {
   projects: await Promise.all(timeline.projects.map(async (p) => ({ ...p, image: await phoneImage(p.image, screenshot) }))),
 };
 ---
-<Base title={`${b.name} | ${b.label} (Swift, SwiftUI, UIKit)`} description={`${b.name} is a ${b.location.city}-based ${b.label} at ${current?.name}. Top Rated freelancer building polished native apps in Swift, SwiftUI and UIKit. ${b.availability}.`}>
+<Base title={`${b.name} | ${b.label} (Swift, SwiftUI, UIKit)`} nodes={faqLd} description={`${b.name} is a ${b.location.city}-based ${b.label} at ${current?.name}. Top Rated freelancer building polished native apps in Swift, SwiftUI and UIKit. ${b.availability}.`}>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 
@@ -203,9 +207,22 @@ const phoneData = {
 </section>
 )}
 
+{resume.faq.length > 0 && (
+<section class="wrap section" id="faq" aria-labelledby="t-faq">
+  <span class="kicker">05 / Questions</span>
+  <h2 class="sec-title" id="t-faq">Before we start.</h2>
+  <p class="sec-sub">Answers to what clients usually ask first.</p>
+  <div class="faq">
+    {resume.faq.map((f, i) => (
+      <details class="surface reveal" open={i === 0}><summary>{f.question}</summary><p>{f.answer}</p></details>
+    ))}
+  </div>
+</section>
+)}
+
 {gh && (
 <section class="wrap section" id="opensource" aria-labelledby="t-gh">
-  <span class="kicker">05 / Open source</span>
+  <span class="kicker">06 / Open source</span>
   <div class="head-row">
     <div><h2 class="sec-title" id="t-gh">Live from GitHub.</h2>
     <p class="sec-sub">Pulled from the GitHub API and refreshed daily.</p></div>
@@ -239,7 +256,7 @@ const phoneData = {
 )}
 
 <section class="wrap section" id="experience" aria-labelledby="t-exp">
-  <span class="kicker">06 / Experience</span>
+  <span class="kicker">07 / Experience</span>
   <h2 class="sec-title" id="t-exp">Where I've worked.</h2>
   <p class="sec-sub phones-only">Each role is an iPhone running a small app, newest first. Scroll to deal through them, then tap the screen to switch tabs or open a project.</p>
   <div class="phones phones-only" style={`--n:${phoneData.roles.length}`} data-entry={phoneEntry}>
@@ -265,7 +282,7 @@ const phoneData = {
 
 {resume.volunteer.length > 0 && (
 <section class="wrap section" id="volunteering" aria-labelledby="t-vol">
-  <span class="kicker">07 / Volunteering</span>
+  <span class="kicker">08 / Volunteering</span>
   <h2 class="sec-title" id="t-vol">Giving back.</h2>
   <p class="sec-sub">Teaching, organizing and supporting student communities.</p>
   <div class="vols">
@@ -285,7 +302,7 @@ const phoneData = {
 )}
 
 <section class="wrap section" id="activities" aria-labelledby="t-act">
-  <span class="kicker">08 / Activities</span>
+  <span class="kicker">09 / Activities</span>
   <h2 class="sec-title" id="t-act">Beyond the day job.</h2>
   <p class="sec-sub">Challenges, communities and side quests that keep me sharp.</p>
   <div class="acts">
@@ -309,7 +326,7 @@ const phoneData = {
 </section>
 
 <section class="wrap section" id="skills" aria-labelledby="t-skills">
-  <span class="kicker">09 / Skills</span>
+  <span class="kicker">10 / Skills</span>
   <h2 class="sec-title" id="t-skills">How I work.</h2>
   <p class="sec-sub">The people side matters as much as the code.</p>
   <div class="soft reveal">
@@ -322,7 +339,7 @@ const phoneData = {
 
 {feed.length > 0 && (
 <section class="wrap section" id="writing" aria-labelledby="t-posts">
-  <span class="kicker">10 / Writing & videos</span>
+  <span class="kicker">11 / Writing & videos</span>
   <h2 class="sec-title" id="t-posts">Latest from dev.to and YouTube.</h2>
   <p class="sec-sub">Synced automatically every day.</p>
   <div class="posts">

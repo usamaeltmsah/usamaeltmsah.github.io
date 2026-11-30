@@ -49,6 +49,28 @@
       "text": "Bug fixes, crash monitoring and updates for new iOS versions, so the app keeps working after release."
     }
   ],
+  "faq": [
+    {
+      "question": "Do you work on existing apps?",
+      "answer": "Yes. A lot of my client work is picking up an existing codebase: fixing bugs, adding features, and moving screens from UIKit to SwiftUI where it helps."
+    },
+    {
+      "question": "Who owns the code?",
+      "answer": "You do. I push to your repository as I go, and the app is published under your own Apple Developer account."
+    },
+    {
+      "question": "How do we stay in touch?",
+      "answer": "Through Upwork, email or Slack, whichever you prefer. You get a short written update each week and a TestFlight build to try."
+    },
+    {
+      "question": "Can you publish the app to the App Store?",
+      "answer": "Yes. I prepare the App Store listing, submit the build from your account and handle the review feedback until it's approved."
+    },
+    {
+      "question": "Which time zone are you in?",
+      "answer": "Cairo, Egypt. My working hours overlap with Europe and the Gulf, and I can take calls in the morning for clients in the US."
+    }
+  ],
   "profiles": [
     {
       "network": "GitHub",

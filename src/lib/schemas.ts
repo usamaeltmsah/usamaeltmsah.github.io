@@ -25,6 +25,8 @@ export const profileSchema = z.object({
   stats: z.array(z.object({ value: text, label: text })).max(4),
   /** "How I work" steps on the homepage, in order. */
   process: z.array(z.object({ title: text, text })).max(6).default([]),
+  /** Client questions on the homepage. No prices or rates: content tests block money amounts. */
+  faq: z.array(z.object({ question: text, answer: text })).max(8).default([]),
   profiles: z.array(z.object({ network: text, username: z.string().default(''), url: z.url() })),
 });
 
@@ -98,6 +100,8 @@ export const projectSchema = z.object({
   outcome: z.string().trim().default(''),
   /** Extra screenshots for the case study page. */
   gallery: z.array(z.string()).default([]),
+  /** A short screen recording for the case study, uploaded to public/media/clips. */
+  clip: z.string().regex(/^$|^\/media\/clips\/[\w.-]+\.(mp4|webm)$/, 'Upload an MP4 or WebM clip').default(''),
 });
 
 export const activitySchema = z.object({

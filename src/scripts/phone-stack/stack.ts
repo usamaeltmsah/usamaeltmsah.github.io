@@ -39,7 +39,7 @@ export async function mount(section: HTMLElement, data: Timeline) {
 
   const token = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const KIND: Record<Kind, string> = { 'Full-time': token('--accent'), Freelance: token('--accent2'), 'Part-time': '#14b8a6', Contract: '#14b8a6', Internship: '#14b8a6', Education: '#f59e0b', Volunteering: '#ec4899' };
+  const KIND: Record<Kind, string> = { 'Full-time': token('--accent'), Freelance: token('--accent2'), 'Part-time': '#14b8a6', Contract: '#14b8a6', Internship: '#14b8a6', Education: '#f59e0b', Volunteering: '#ec4899', 'Side projects': '#8b5cf6' };
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -128,7 +128,8 @@ export async function mount(section: HTMLElement, data: Timeline) {
     b.type = 'button';
     b.style.setProperty('--c', KIND[r.kind]);
     b.setAttribute('aria-label', `${r.title}, ${r.org}, ${r.dates}`);
-    b.innerHTML = `<span>${r.year}</span>`;
+    // Side projects run alongside the jobs, so a year would read out of order on the rail.
+    b.innerHTML = `<span>${r.kind === 'Side projects' ? 'Apps' : r.year}</span>`;
     b.addEventListener('click', () => {
       const top = section.getBoundingClientRect().top + scrollY + (i / (roles.length - 1)) * (section.offsetHeight - innerHeight);
       scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
