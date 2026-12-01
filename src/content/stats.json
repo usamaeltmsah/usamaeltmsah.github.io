@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T07:07:03Z",
+  "updated": "2026-12-01T23:07:38Z",
   "dashboard": "https://usamaeltmsah.goatcounter.com",
   "shareLinks": [
     {
@@ -46,203 +46,51 @@
   "periods": [
     {
       "label": "Last 7 days",
-      "start": "2026-11-23",
-      "end": "2026-11-30",
-      "visitors": 2,
-      "cvViews": 1,
+      "start": "2026-11-24",
+      "end": "2026-12-01",
+      "visitors": 0,
+      "cvViews": 0,
       "cvDownloads": 0,
-      "contacts": 1,
-      "topPages": [
-        {
-          "name": "/",
-          "count": 1
-        },
-        {
-          "name": "/cv",
-          "count": 1
-        }
-      ],
-      "sections": [
-        {
-          "name": "about",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "activities",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "contact",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "experience",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "feedback",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "opensource",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "resume",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "skills",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "volunteering",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "work",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "writing",
-          "count": 1,
-          "percent": 100
-        }
-      ],
-      "readingTime": [
-        {
-          "name": "time-30s-home",
-          "count": 1
-        }
-      ],
-      "contactClicks": [
-        {
-          "name": "contact-email",
-          "count": 1
-        }
-      ],
-      "referrers": [
-        {
-          "name": "Direct or unknown",
-          "count": 1
-        }
-      ],
-      "countries": [
-        {
-          "name": "Egypt",
-          "count": 15
-        }
-      ]
+      "contacts": 0,
+      "averageTimeOnPage": "",
+      "averageTimeOnPageSeconds": 0,
+      "pageViewsTimed": 0,
+      "visitLengths": [],
+      "visitorsChange": "no change",
+      "cvViewsChange": "no change",
+      "cvDownloadsChange": "no change",
+      "contactsChange": "no change",
+      "averageTimeChange": "",
+      "topPages": [],
+      "sections": [],
+      "readingTime": [],
+      "contactClicks": [],
+      "referrers": [],
+      "countries": []
     },
     {
       "label": "Last 30 days",
-      "start": "2026-10-31",
-      "end": "2026-11-30",
-      "visitors": 2,
-      "cvViews": 1,
+      "start": "2026-11-01",
+      "end": "2026-12-01",
+      "visitors": 0,
+      "cvViews": 0,
       "cvDownloads": 0,
-      "contacts": 1,
-      "topPages": [
-        {
-          "name": "/",
-          "count": 1
-        },
-        {
-          "name": "/cv",
-          "count": 1
-        }
-      ],
-      "sections": [
-        {
-          "name": "about",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "activities",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "contact",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "experience",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "feedback",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "opensource",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "resume",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "skills",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "volunteering",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "work",
-          "count": 1,
-          "percent": 100
-        },
-        {
-          "name": "writing",
-          "count": 1,
-          "percent": 100
-        }
-      ],
-      "readingTime": [
-        {
-          "name": "time-30s-home",
-          "count": 1
-        }
-      ],
-      "contactClicks": [
-        {
-          "name": "contact-email",
-          "count": 1
-        }
-      ],
-      "referrers": [
-        {
-          "name": "Direct or unknown",
-          "count": 1
-        }
-      ],
-      "countries": [
-        {
-          "name": "Egypt",
-          "count": 15
-        }
-      ]
+      "contacts": 0,
+      "averageTimeOnPage": "",
+      "averageTimeOnPageSeconds": 0,
+      "pageViewsTimed": 0,
+      "visitLengths": [],
+      "visitorsChange": "no change",
+      "cvViewsChange": "no change",
+      "cvDownloadsChange": "no change",
+      "contactsChange": "no change",
+      "averageTimeChange": "",
+      "topPages": [],
+      "sections": [],
+      "readingTime": [],
+      "contactClicks": [],
+      "referrers": [],
+      "countries": []
     }
   ]
 }
