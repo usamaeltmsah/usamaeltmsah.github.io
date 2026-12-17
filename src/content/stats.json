@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T15:37:33Z",
+  "updated": "2026-12-17T11:14:42Z",
   "dashboard": "https://usamaeltmsah.goatcounter.com",
   "shareLinks": [
     {
@@ -46,8 +46,8 @@
   "periods": [
     {
       "label": "Last 7 days",
-      "start": "2026-12-09",
-      "end": "2026-12-16",
+      "start": "2026-12-10",
+      "end": "2026-12-17",
       "visitors": 0,
       "cvViews": 0,
       "cvDownloads": 0,
@@ -70,8 +70,8 @@
     },
     {
       "label": "Last 30 days",
-      "start": "2026-11-16",
-      "end": "2026-12-16",
+      "start": "2026-11-17",
+      "end": "2026-12-17",
       "visitors": 0,
       "cvViews": 0,
       "cvDownloads": 0,
