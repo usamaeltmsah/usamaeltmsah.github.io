@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T11:14:42Z",
+  "updated": "2026-12-18T10:46:49Z",
   "dashboard": "https://usamaeltmsah.goatcounter.com",
   "shareLinks": [
     {
@@ -46,51 +46,113 @@
   "periods": [
     {
       "label": "Last 7 days",
-      "start": "2026-12-10",
-      "end": "2026-12-17",
-      "visitors": 0,
+      "start": "2026-12-11",
+      "end": "2026-12-18",
+      "visitors": 1,
       "cvViews": 0,
       "cvDownloads": 0,
       "contacts": 0,
-      "averageTimeOnPage": "",
-      "averageTimeOnPageSeconds": 0,
-      "pageViewsTimed": 0,
-      "visitLengths": [],
-      "visitorsChange": "no change",
+      "averageTimeOnPage": "48s",
+      "averageTimeOnPageSeconds": 48,
+      "pageViewsTimed": 2,
+      "visitLengths": [
+        {
+          "name": "0-10s",
+          "count": 1,
+          "percent": 50
+        },
+        {
+          "name": "1-2m",
+          "count": 1,
+          "percent": 50
+        }
+      ],
+      "visitorsChange": "new (was 0)",
       "cvViewsChange": "no change",
       "cvDownloadsChange": "no change",
       "contactsChange": "no change",
       "averageTimeChange": "",
-      "topPages": [],
+      "topPages": [
+        {
+          "name": "/chess",
+          "count": 1
+        }
+      ],
       "sections": [],
-      "readingTime": [],
+      "readingTime": [
+        {
+          "name": "time-30s-chess",
+          "count": 1
+        }
+      ],
       "contactClicks": [],
-      "referrers": [],
-      "countries": []
+      "referrers": [
+        {
+          "name": "github.com",
+          "count": 4
+        }
+      ],
+      "countries": [
+        {
+          "name": "India",
+          "count": 4
+        }
+      ]
     },
     {
       "label": "Last 30 days",
-      "start": "2026-11-17",
-      "end": "2026-12-17",
-      "visitors": 0,
+      "start": "2026-11-18",
+      "end": "2026-12-18",
+      "visitors": 1,
       "cvViews": 0,
       "cvDownloads": 0,
       "contacts": 0,
-      "averageTimeOnPage": "",
-      "averageTimeOnPageSeconds": 0,
-      "pageViewsTimed": 0,
-      "visitLengths": [],
-      "visitorsChange": "no change",
+      "averageTimeOnPage": "48s",
+      "averageTimeOnPageSeconds": 48,
+      "pageViewsTimed": 2,
+      "visitLengths": [
+        {
+          "name": "0-10s",
+          "count": 1,
+          "percent": 50
+        },
+        {
+          "name": "1-2m",
+          "count": 1,
+          "percent": 50
+        }
+      ],
+      "visitorsChange": "new (was 0)",
       "cvViewsChange": "no change",
       "cvDownloadsChange": "no change",
       "contactsChange": "no change",
       "averageTimeChange": "",
-      "topPages": [],
+      "topPages": [
+        {
+          "name": "/chess",
+          "count": 1
+        }
+      ],
       "sections": [],
-      "readingTime": [],
+      "readingTime": [
+        {
+          "name": "time-30s-chess",
+          "count": 1
+        }
+      ],
       "contactClicks": [],
-      "referrers": [],
-      "countries": []
+      "referrers": [
+        {
+          "name": "github.com",
+          "count": 4
+        }
+      ],
+      "countries": [
+        {
+          "name": "India",
+          "count": 4
+        }
+      ]
     }
   ]
 }
