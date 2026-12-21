@@ -1,13 +1,13 @@
 {
   "name": "Usama Fouad",
-  "label": "iOS Developer",
-  "headline": "I build polished iOS apps that feel native, because they are.",
+  "label": "Senior iOS Developer",
+  "headline": "I build, rescue and ship polished iOS apps.",
   "image": "/src/assets/images/avatar.jpg",
   "email": "usamaeltmsah@gmail.com",
   "phone": "+20 100 877 5435",
   "url": "https://usamaeltmsah.github.io/",
   "availability": "Open to freelance work",
-  "summary": "iOS developer with 4+ years of experience building native apps in Swift, SwiftUI and UIKit. Software engineer at VOIS (Vodafone Intelligent Solutions) and a Top Rated freelancer on Upwork with 18 multi-month client engagements. Led the iOS app at Nugttah, growing App Store reviews from 120 to 6,000 and the rating from 4.3 to 4.8. Experienced in Combine, MVVM, Clean Architecture, REST APIs, Core Data and push notifications. B.Sc. in Computers & Artificial Intelligence from Cairo University.",
+  "summary": "Senior iOS developer with 4+ years of experience building, rescuing and shipping native apps in Swift, SwiftUI and UIKit. Currently at VOIS (Vodafone Intelligent Solutions), working on a large-scale telecom app used by millions. Top Rated on Upwork with a 100% Job Success score and 29 completed jobs. Led the iOS app at Nugttah, growing App Store reviews from 120 to 6,000 and raising the rating from 4.3 to 4.8. Experienced in MVVM, Clean Architecture, Combine, React Native with native Swift modules, payments, CI/CD and App Store releases.",
   "location": {
     "city": "Cairo",
     "countryCode": "EG",
@@ -15,20 +15,46 @@
   },
   "stats": [
     {
-      "value": "50×",
-      "label": "App Store reviews growth I led (120 → 6,000)"
+      "value": "6,000",
+      "label": "App Store reviews at Nugttah, up from 120"
     },
     {
       "value": "4.8★",
-      "label": "app rating, up from 4.3"
+      "label": "App Store rating at Nugttah, up from 4.3"
     },
     {
-      "value": "Top Rated",
-      "label": "on Upwork, with 22 client reviews"
+      "value": "100%",
+      "label": "Job Success score on Upwork, Top Rated"
     },
     {
-      "value": "18",
-      "label": "multi-month client engagements on Upwork"
+      "value": "29",
+      "label": "completed Upwork jobs, 18 of them multi-month"
+    }
+  ],
+  "services": [
+    {
+      "title": "App rescue",
+      "text": "Your app crashes, leaks memory or has become impossible to extend, including codebases built fast with AI tools. I find the root causes, fix them and leave code your next developer can pick up."
+    },
+    {
+      "title": "App Store shipping",
+      "text": "Rejections, signing and provisioning issues, TestFlight, and release pipelines with Fastlane and CI/CD, until the app is live."
+    },
+    {
+      "title": "Native iOS features",
+      "text": "New features in Swift, SwiftUI and UIKit: push notifications, Apple Pay, in-app purchases, widgets, video and offline data."
+    },
+    {
+      "title": "Android to iOS",
+      "text": "Your existing Android app rebuilt as a native iOS app, matched feature by feature."
+    },
+    {
+      "title": "React Native with native Swift",
+      "text": "TypeScript apps, native modules and Swift code bridged into React Native when JavaScript isn't enough."
+    },
+    {
+      "title": "iOS developer in your team",
+      "text": "Long-term work inside your team, with code review, Git and Jira, and working hours that overlap Europe, the Gulf and US mornings."
     }
   ],
   "process": [

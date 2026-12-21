@@ -4,11 +4,8 @@
       "name": "Languages",
       "keywords": [
         "Swift",
+        "TypeScript",
         "Python",
-        "Java",
-        "C/C++",
-        "Ruby",
-        "PHP",
         "SQL"
       ]
     },
@@ -18,19 +15,20 @@
         "SwiftUI",
         "UIKit",
         "WidgetKit",
-        "SpriteKit",
-        "React Native (growing)"
+        "React Native"
       ]
     },
     {
       "name": "Apple frameworks",
       "keywords": [
         "Combine",
+        "Core Data",
         "AVFoundation",
         "WebKit",
         "MapKit",
-        "Core Data",
+        "Core Location",
         "Apple Pay",
+        "In-App Purchases",
         "Push Notifications"
       ]
     },
@@ -41,10 +39,7 @@
         "WebSockets",
         "Firebase",
         "Realm",
-        "SQLite",
-        "MySQL",
-        "PostgreSQL",
-        "Laravel"
+        "SQLite"
       ]
     },
     {
@@ -53,21 +48,19 @@
         "MVVM",
         "Clean Architecture",
         "Design patterns",
-        "Data structures & algorithms",
+        "Performance optimization",
         "Code review",
-        "Agile / Scrum",
-        "Git",
-        "CI/CD"
+        "Agile / Scrum"
       ]
     },
     {
-      "name": "Also",
+      "name": "Delivery",
       "keywords": [
-        "NLP",
-        "Data analytics",
-        "Web scraping (Selenium)",
-        "Elasticsearch",
-        "Arduino"
+        "Git",
+        "CI/CD",
+        "Fastlane",
+        "TestFlight",
+        "App Store releases"
       ]
     }
   ],
