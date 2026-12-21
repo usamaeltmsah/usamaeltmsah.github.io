@@ -35,14 +35,14 @@ try {
   console.log(`[cv-pdf] wrote dist/cv.pdf: ${pages} page(s) at ${Math.round(scale * 100)}% scale`);
 
   // Read the PDF back the way an ATS does and fail the build if anything is lost or out of order.
-  const projectDir = 'src/content/projects';
-  const cvProjects = readdirSync(projectDir)
-    .map((f) => JSON.parse(readFileSync(join(projectDir, f), 'utf8')) as { name: string; onCv?: boolean })
-    .filter((p) => p.onCv).map((p) => p.name);
+  type CvEntry = { name: string; onCv?: boolean; kind?: string };
+  const entries = (folder: string) => readdirSync(join('src/content', folder))
+    .map((f) => JSON.parse(readFileSync(join('src/content', folder, f), 'utf8')) as CvEntry);
   const problems = checkAts({
     pages: await extractPages(pdf), pdf,
     resume: JSON.parse(readFileSync('dist/resume.json', 'utf8')),
-    projects: cvProjects,
+    projects: entries('projects').filter((p) => p.onCv).map((p) => p.name),
+    certificates: entries('credentials').filter((c) => c.kind === 'Certificate' && c.onCv !== false).map((c) => c.name),
   });
   if (problems.length) {
     throw new Error(`CV is not ATS-friendly:\n${problems.map((p) => `  - ${p}`).join('\n')}`);

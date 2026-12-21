@@ -72,6 +72,7 @@ describe('checkAts', () => {
 
   it('reports missing projects and skills', () => {
     expect(run([good], { projects: ['Safari Darkula'] })).toContain('Project "Safari Darkula" is missing.');
+    expect(run([good], { certificates: ['Algorithmic Toolbox'] })).toContain('Certificate "Algorithmic Toolbox" is missing.');
     expect(run([good.replace('Swift, SwiftUI', 'Swift')]).join()).toMatch(/Skills not readable as text: SwiftUI/);
   });
 

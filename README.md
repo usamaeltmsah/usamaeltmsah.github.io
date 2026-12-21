@@ -30,7 +30,7 @@ src/content/            ──► validated (Zod) ──► buildResume() ──
 ```
 
 - **Static content:** everything about you lives in [`src/content/`](src/content). There are two single files (profile, skills) and one small JSON file per role, project, activity, certificate and article. Change any of them, and the site, CV, PDF, JSON download and agent files all update.
-- **Dynamic content:** GitHub stats and recent repos, dev.to articles and YouTube videos are fetched at build time ([`src/lib/data.ts`](src/lib/data.ts)). If an API is down, the build logs a warning and continues: the GitHub section is hidden, and the feed falls back to the **Writing** entries.
+- **Dynamic content:** dev.to articles and YouTube videos are fetched at build time ([`src/lib/data.ts`](src/lib/data.ts)). If an API is down, the build logs a warning and continues: the feed falls back to the **Writing** entries.
 - **Deploys:** [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs the tests, then builds and deploys. It runs on every push to `main`, once a day at 03:17 UTC to refresh the live data, and on demand from the Actions tab (**Run workflow**). If the tests fail, nothing is deployed.
 
 ## Editing content
@@ -77,6 +77,10 @@ Fill in **Case study: the problem** on a public project and it gets its own page
 Each case study also gets its own link-preview image for LinkedIn, X and Slack: a 1200×630 card with the project's name, description, tags and phone screenshot (or an app-style icon when there's no sharp screenshot). The build renders `src/pages/share/[id].astro` with headless Chrome into `/share/<name>.png` (`scripts/share-images.ts`), then removes the card pages, so only the images are published. To change the design, edit that page.
 
 Write what the code really does, and only use numbers you can share. Hiring managers read the tricky part most. Private client work never gets a page.
+
+### What I do
+
+**Profile → What I do** holds the services shown before Selected work (up to six). Start each from the problem a client or team has, and never mention prices or rates. Remove every entry to hide the section.
 
 ### How I work
 
@@ -171,8 +175,6 @@ npx astro preview    # serve dist/
 ```
 
 The PDF step uses headless Chrome through `puppeteer-core`. It looks for Chrome, Edge or Chromium in the usual install locations, or you can set `CHROME_PATH`. If none is found, the step is skipped with a warning.
-
-Set `GITHUB_TOKEN` when building locally to avoid GitHub API rate limits.
 
 ## Tests
 

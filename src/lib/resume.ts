@@ -94,6 +94,7 @@ export function buildResume(c: Content, lastModified: string) {
       profiles: p.profiles,
     },
     stats: p.stats,
+    services: p.services,
     process: p.process,
     faq: p.faq,
     work: jobs.map((j) => ({
@@ -114,7 +115,7 @@ export function buildResume(c: Content, lastModified: string) {
       title: a.name, date: a.date, awarder: a.issuer, summary: a.summary, url: a.url,
     })),
     certificates: credentials.filter((x) => x.kind === 'Certificate').map((x) => ({
-      name: x.name, date: x.date, issuer: x.issuer, url: x.url,
+      name: x.name, date: x.date, issuer: x.issuer, url: x.url, onCv: x.onCv,
     })),
     publications: [...c.writing].sort(byDateDesc).map((w) => ({
       name: w.title, publisher: w.publisher, releaseDate: w.date, url: w.url, summary: w.summary,
@@ -164,7 +165,7 @@ function caseStudyOf(x: Content['projects'][number]) {
  * work[].type), which the schema allows, and drops presentation-only fields.
  */
 export function toJsonResume(r: Resume) {
-  const { stats: _stats, process: _process, faq: _faq, testimonials: _testimonials, ...rest } = r;
+  const { stats: _stats, services: _services, process: _process, faq: _faq, testimonials: _testimonials, ...rest } = r;
   return {
     $schema: 'https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json',
     ...rest,
@@ -172,6 +173,7 @@ export function toJsonResume(r: Resume) {
     work: r.work.map(({ id: _id, projects: _p, activities: _a, ...w }) => w),
     volunteer: r.volunteer.map(({ id: _id, image: _i, activities: _a, ...v }) => v),
     activities: r.activities.map(({ id: _id, at: _at, ...a }) => a),
+    certificates: r.certificates.map(({ onCv: _cv, ...c }) => c),
     projects: r.projects.map(({ id: _id, at: _at, reviews: _reviews, featured: _f, color: _c, onCv: _cv, caseStudy: _cs, private: isPrivate, period, ...x }) => {
       const [startDate = '', endDate = ''] = period.match(/^\d{4}-\d{4}$/) ? period.split('-') : [period];
       return { ...x, startDate, endDate, type: isPrivate ? 'client work' : 'personal' };

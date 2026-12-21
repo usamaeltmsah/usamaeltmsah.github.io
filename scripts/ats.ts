@@ -24,6 +24,8 @@ export type AtsInput = {
   highlightsPerRole?: number;
   /** Names of projects shown on the CV. */
   projects?: string[];
+  /** Names of certificates shown on the CV. */
+  certificates?: string[];
   maxPages?: number;
   maxBytes?: number;
 };
@@ -41,7 +43,7 @@ const monthYear = (d: string) => {
 };
 
 /** Returns a list of problems; empty means the CV is ATS-friendly. */
-export function checkAts({ pages, pdf, resume, highlightsPerRole = 3, projects = [], maxPages = 2, maxBytes = 2 * 1024 * 1024 }: AtsInput): string[] {
+export function checkAts({ pages, pdf, resume, highlightsPerRole = 3, projects = [], certificates = [], maxPages = 2, maxBytes = 2 * 1024 * 1024 }: AtsInput): string[] {
   const problems: string[] = [];
   const raw = pages.join('\n');
   const text = normalize(raw);
@@ -102,6 +104,7 @@ export function checkAts({ pages, pdf, resume, highlightsPerRole = 3, projects =
 
   for (const e of resume.education) if (!has(e.institution)) problems.push(`Education "${e.institution}" is missing.`);
   for (const p of projects) if (!has(p)) problems.push(`Project "${p}" is missing.`);
+  for (const c of certificates) if (!has(plainText(c))) problems.push(`Certificate "${c}" is missing.`);
   const missingSkills = resume.skills.flatMap((s) => s.keywords).filter((k) => !has(plainText(k)));
   if (missingSkills.length) problems.push(`Skills not readable as text: ${missingSkills.join(', ')}.`);
 

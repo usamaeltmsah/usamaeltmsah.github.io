@@ -23,7 +23,7 @@ const project = (id: string, experience: string, over: Partial<Content['projects
 const content: Content = {
   profile: {
     name: 'Ada', label: 'iOS Developer', headline: '', image: '', email: 'a@b.co', phone: '', url: 'https://example.com/',
-    availability: '', summary: '', location: { city: 'Cairo', countryCode: 'EG', region: '' }, stats: [], process: [], faq: [], profiles: [],
+    availability: '', summary: '', location: { city: 'Cairo', countryCode: 'EG', region: '' }, stats: [], services: [], process: [], faq: [], profiles: [],
   },
   skills: {
     technical: [

@@ -32,7 +32,6 @@ jobs:
       - name: Build site, CV PDF and share images
         run: npm run build:site && node scripts/cv-pdf.ts && node scripts/share-images.ts
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CHROME_PATH: /usr/bin/google-chrome
       - name: Check internal links
         run: node scripts/check-links.ts

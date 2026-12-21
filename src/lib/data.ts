@@ -5,13 +5,12 @@ import skillsJson from '../content/skills.json';
 import { buildResume, type Resume } from './resume';
 import { profileSchema, skillsSchema } from './schemas';
 import { sharp } from './screenshot';
-import { mergePosts, parseYouTubeFeed, summarizeGitHub, type GitHub, type Post, type Repo } from './feeds';
+import { mergePosts, parseYouTubeFeed, type Post } from './feeds';
 
 export { fmtDate, range } from './resume';
 export type { Resume } from './resume';
-export type { GitHub, Post } from './feeds';
+export type { Post } from './feeds';
 
-const GH_USER = 'usamaeltmsah';
 const DEVTO_USER = 'usamaeltmsah';
 const YT_CHANNEL = 'UCKV_YQHNBqjjriKHUfe-2jg';
 const TIMEOUT = 10_000;
@@ -62,31 +61,15 @@ export const profileLink = (resume: Resume, network: string) =>
   resume.basics.profiles.find((p) => p.network.toLowerCase() === network.toLowerCase());
 
 /** Fetches a URL; on failure logs a warning and returns null so the build can fall back. */
-async function fetchOr<T>(url: string, parse: (r: Response) => Promise<T>, headers: Record<string, string> = {}): Promise<T | null> {
+async function fetchOr<T>(url: string, parse: (r: Response) => Promise<T>): Promise<T | null> {
   try {
-    const res = await fetch(url, { headers, signal: AbortSignal.timeout(TIMEOUT) });
+    const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await parse(res);
   } catch (e) {
     console.warn(`[data] ${url} failed: ${(e as Error).message}. Using fallback.`);
     return null;
   }
-}
-
-let ghCache: Promise<GitHub | null> | undefined;
-export function github(): Promise<GitHub | null> {
-  return (ghCache ??= (async () => {
-    const h: Record<string, string> = { Accept: 'application/vnd.github+json', 'User-Agent': 'portfolio-build' };
-    const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
-    if (token) h.Authorization = `Bearer ${token}`;
-    const json = (r: Response) => r.json();
-    const [user, repos] = await Promise.all([
-      fetchOr<{ public_repos: number; followers: number }>(`https://api.github.com/users/${GH_USER}`, json, h),
-      fetchOr<Repo[]>(`https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=pushed`, json, h),
-    ]);
-    if (!user || !repos) return null;
-    return summarizeGitHub(user, repos, [GH_USER, `${GH_USER}.github.io`]);
-  })());
 }
 
 export async function posts(): Promise<Post[]> {

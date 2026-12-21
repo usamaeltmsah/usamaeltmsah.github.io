@@ -1,7 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { getResume, img, screenshot, range, fmtDate, github, posts, profileLink } from '../lib/data';
+import { getResume, img, screenshot, range, fmtDate, posts, profileLink } from '../lib/data';
 import { caseStudyPath } from '../lib/case-study';
 import { buildTimeline } from '../lib/timeline';
 
@@ -9,7 +9,6 @@ const resume = await getResume();
 const profile = (network: string) => profileLink(resume, network);
 
 const b = resume.basics;
-const gh = await github();
 const feed = await posts();
 const avatar = img(b.image);
 const featured = resume.projects.filter((p) => p.featured);
@@ -18,7 +17,6 @@ const sideProjects = resume.projects.filter((p) => !p.featured && !p.private);
 const heroShots = featured.map((p) => screenshot(p.image)).filter(Boolean).slice(0, 3) as ImageMetadata[];
 const current = resume.work[0];
 const tech = [...new Set(resume.skills.flatMap((s) => s.keywords))];
-const langColors: Record<string, string> = { Swift: '#F05138', Ruby: '#CC342D', Python: '#3572A5', 'Jupyter Notebook': '#DA5B0B', PHP: '#4F5D95', Java: '#B07219', C: '#555555', R: '#198CE7', 'C#': '#178600', CSS: '#663399', HTML: '#E34C26', JavaScript: '#F1E05A', TypeScript: '#3178C6' };
 const year = new Date().getFullYear();
 const faqLd = resume.faq.length ? [{
   '@type': 'FAQPage', '@id': `${b.url.replace(/\/$/, '')}/#faq`,
@@ -46,7 +44,7 @@ const phoneData = {
   <div class="wrap nav-in">
     <a class="logo" href="#top" aria-label="uf, Usama Fouad, home">uf</a>
     <nav aria-label="Primary">
-      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#activities">Activities</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <a href="#services">Services</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn sm primary" href="/cv/">Resume</a>
     <button id="theme" class="icon-btn" type="button" aria-label="Toggle light and dark theme">
@@ -63,7 +61,7 @@ const phoneData = {
       <div><b>{b.name}</b><span class="status">{b.availability} · {b.location.city}</span></div>
     </div>
     <h1 id="h1" set:html={b.headline.replace('polished', '<em class="grad" style="font-style:normal">polished</em>')} />
-    <p class="lead">{b.label} working in Swift, SwiftUI and UIKit. By day I build at <strong>{current?.name}</strong>. On the side I'm a <strong>Top Rated</strong> Upwork freelancer, growing into a Senior iOS role.</p>
+    <p class="lead">{b.label} working in Swift, SwiftUI and UIKit. By day I work at <strong>{current?.name}</strong> on a telecom app used by millions. I'm also <strong>Top Rated</strong> on Upwork, with a 100% Job Success score.</p>
     <div class="cta">
       <a class="btn primary" href="#contact">Hire me</a>
       <a class="btn" href="#work">See my work</a>
@@ -90,15 +88,26 @@ const phoneData = {
   <h2 class="sec-title" id="t-about">Native craft, engineering depth.</h2>
   <div class="bento" style="margin-top:28px">
     <div class="tile big surface reveal"><p>{b.summary}</p><p>I've worked with AVFoundation, WebKit, WidgetKit, SpriteKit, Core Data, Realm, Firebase, REST, WebSockets, Apple Pay and push notifications, and I understand the systems behind an app: authentication, databases, cloud services and third-party SDKs.</p></div>
-    <div class="tile sm surface reveal"><span class="label">Now</span><p class="v">Reading <em>Clean Architecture</em> and extending into React Native.</p></div>
+    <div class="tile sm surface reveal"><span class="label">Now</span><p class="v">Building at {current?.name} and rebuilding an Android app as a native iOS app.</p></div>
     {resume.education.map((e) => <div class="tile third surface reveal"><span class="label">Education</span><p class="v">{e.studyType}, {e.institution}</p><p>{range(e.startDate, e.endDate)}</p></div>)}
     <div class="tile third surface reveal"><span class="label">Languages</span><p class="v">{resume.languages.map((l) => `${l.language} (${l.fluency.toLowerCase()})`).join(', ')}</p></div>
     <div class="tile third surface reveal"><span class="label">Outside code</span><p class="v">{resume.interests.map((i) => i.name).join(', ')}</p></div>
   </div>
 </section>
 
+{resume.services.length > 0 && (
+<section class="wrap section" id="services" aria-labelledby="t-services">
+  <span class="kicker">02 / What I do</span>
+  <h2 class="sec-title" id="t-services">Where I can help.</h2>
+  <p class="sec-sub">For product teams that need an iOS engineer, and clients with an app to build or fix.</p>
+  <div class="grid">
+    {resume.services.map((x) => <article class="step surface reveal"><h3>{x.title}</h3><p>{x.text}</p></article>)}
+  </div>
+</section>
+)}
+
 <section class="wrap section" id="work" aria-labelledby="t-work">
-  <span class="kicker">02 / Selected work</span>
+  <span class="kicker">03 / Selected work</span>
   <div class="head-row">
     <div><h2 class="sec-title" id="t-work">Things I've built.</h2>
     <p class="sec-sub">Open-source and personal projects. Client work for {current?.name} and freelance clients is under NDA, and I'm happy to walk through it on a call.</p></div>
@@ -164,7 +173,7 @@ const phoneData = {
 
 {resume.testimonials.length > 0 && (
 <section class="wrap section" id="feedback" aria-labelledby="t-feedback">
-  <span class="kicker">03 / Client feedback</span>
+  <span class="kicker">04 / Client feedback</span>
   <div class="head-row">
     <div><h2 class="sec-title" id="t-feedback">What clients say.</h2>
     <p class="sec-sub">In their own words, from reviews on long-term projects. Clients stay anonymous.</p></div>
@@ -193,70 +202,8 @@ const phoneData = {
 </section>
 )}
 
-{resume.process.length > 0 && (
-<section class="wrap section" id="process" aria-labelledby="t-process">
-  <span class="kicker">04 / How I work</span>
-  <h2 class="sec-title" id="t-process">From idea to App Store.</h2>
-  <p class="sec-sub">What working together looks like, step by step.</p>
-  <ol class="steps">
-    {resume.process.map((s, i) => (
-      <li class="step surface reveal"><span class="step-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3><p>{s.text}</p></li>
-    ))}
-  </ol>
-  <div class="cta"><a class="btn primary" href="#contact">Start a project</a></div>
-</section>
-)}
-
-{resume.faq.length > 0 && (
-<section class="wrap section" id="faq" aria-labelledby="t-faq">
-  <span class="kicker">05 / Questions</span>
-  <h2 class="sec-title" id="t-faq">Before we start.</h2>
-  <p class="sec-sub">Answers to what clients usually ask first.</p>
-  <div class="faq">
-    {resume.faq.map((f, i) => (
-      <details class="surface reveal" open={i === 0}><summary>{f.question}</summary><p>{f.answer}</p></details>
-    ))}
-  </div>
-</section>
-)}
-
-{gh && (
-<section class="wrap section" id="opensource" aria-labelledby="t-gh">
-  <span class="kicker">06 / Open source</span>
-  <div class="head-row">
-    <div><h2 class="sec-title" id="t-gh">Live from GitHub.</h2>
-    <p class="sec-sub">Pulled from the GitHub API and refreshed daily.</p></div>
-    <a class="btn" href={profile('GitHub')?.url} target="_blank" rel="noopener">@usamaeltmsah ↗</a>
-  </div>
-  <div class="gh">
-    <div class="gh-stats surface reveal">
-      <div class="gh-nums">
-        <div><b>{gh.repos}</b><span>public repos</span></div>
-        <div><b>{gh.stars}</b><span>GitHub stars</span></div>
-        <div><b>{gh.followers}</b><span>followers</span></div>
-      </div>
-      <div>
-        <span class="label">Top languages</span>
-        <div class="langbar" role="img" aria-label={gh.languages.map((l) => `${l.name} ${l.pct}%`).join(', ')}>
-          {gh.languages.map((l) => <i style={`width:${l.pct}%;background:${langColors[l.name] ?? '#888'}`} />)}
-        </div>
-        <ul class="legend">{gh.languages.map((l) => <li style={`--c:${langColors[l.name] ?? '#888'}`}>{l.name} {l.pct}%</li>)}</ul>
-      </div>
-      <span class="live">Last synced {new Date().toISOString().slice(0, 10)}</span>
-    </div>
-    <div class="repos">
-      {gh.recent.map((r) => (
-        <a class="repo surface reveal" href={r.url} target="_blank" rel="noopener">
-          <b>{r.name}</b>{r.description && <span>{r.description}</span>}<small>{r.language} · updated {r.pushed}</small>
-        </a>
-      ))}
-    </div>
-  </div>
-</section>
-)}
-
 <section class="wrap section" id="experience" aria-labelledby="t-exp">
-  <span class="kicker">07 / Experience</span>
+  <span class="kicker">05 / Experience</span>
   <h2 class="sec-title" id="t-exp">Where I've worked.</h2>
   <p class="sec-sub phones-only">Each role is an iPhone running a small app, newest first. Scroll to deal through them, then tap the screen to switch tabs or open a project.</p>
   <div class="phones phones-only" style={`--n:${phoneData.roles.length}`} data-entry={phoneEntry}>
@@ -280,9 +227,48 @@ const phoneData = {
   </ol>
 </section>
 
+{resume.process.length > 0 && (
+<section class="wrap section" id="process" aria-labelledby="t-process">
+  <span class="kicker">06 / How I work</span>
+  <h2 class="sec-title" id="t-process">From idea to App Store.</h2>
+  <p class="sec-sub">What working together looks like, step by step.</p>
+  <ol class="steps">
+    {resume.process.map((s, i) => (
+      <li class="step surface reveal"><span class="step-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3><p>{s.text}</p></li>
+    ))}
+  </ol>
+  <div class="cta"><a class="btn primary" href="#contact">Start a project</a></div>
+</section>
+)}
+
+{resume.faq.length > 0 && (
+<section class="wrap section" id="faq" aria-labelledby="t-faq">
+  <span class="kicker">07 / Questions</span>
+  <h2 class="sec-title" id="t-faq">Before we start.</h2>
+  <p class="sec-sub">Answers to what clients usually ask first.</p>
+  <div class="faq">
+    {resume.faq.map((f, i) => (
+      <details class="surface reveal" open={i === 0}><summary>{f.question}</summary><p>{f.answer}</p></details>
+    ))}
+  </div>
+</section>
+)}
+
+<section class="wrap section" id="skills" aria-labelledby="t-skills">
+  <span class="kicker">08 / Skills</span>
+  <h2 class="sec-title" id="t-skills">How I work.</h2>
+  <p class="sec-sub">The people side matters as much as the code.</p>
+  <div class="soft reveal">
+    {resume.softSkills.map((s) => <div><h3>{s.name}</h3><p>{s.description}</p></div>)}
+  </div>
+  <div class="skills" style="margin-top:16px">
+    {resume.skills.map((s) => <div class="surface reveal"><span class="label">{s.name}</span><p>{s.keywords.map((k) => <span class="chip">{k}</span>)}</p></div>)}
+  </div>
+</section>
+
 {resume.volunteer.length > 0 && (
 <section class="wrap section" id="volunteering" aria-labelledby="t-vol">
-  <span class="kicker">08 / Volunteering</span>
+  <span class="kicker">09 / Volunteering</span>
   <h2 class="sec-title" id="t-vol">Giving back.</h2>
   <p class="sec-sub">Teaching, organizing and supporting student communities.</p>
   <div class="vols">
@@ -302,7 +288,7 @@ const phoneData = {
 )}
 
 <section class="wrap section" id="activities" aria-labelledby="t-act">
-  <span class="kicker">09 / Activities</span>
+  <span class="kicker">10 / Activities</span>
   <h2 class="sec-title" id="t-act">Beyond the day job.</h2>
   <p class="sec-sub">Challenges, communities and side quests that keep me sharp.</p>
   <div class="acts">
@@ -322,18 +308,6 @@ const phoneData = {
     <div><span class="label">Certificates</span>
       <ul>{resume.certificates.map((c) => <li class="cert">{c.url ? <a href={c.url} target="_blank" rel="noopener"><b>{c.name}</b></a> : <b>{c.name}</b>}<span>{c.issuer}{c.date && ` · ${fmtDate(c.date)}`}</span></li>)}</ul>
     </div>
-  </div>
-</section>
-
-<section class="wrap section" id="skills" aria-labelledby="t-skills">
-  <span class="kicker">10 / Skills</span>
-  <h2 class="sec-title" id="t-skills">How I work.</h2>
-  <p class="sec-sub">The people side matters as much as the code.</p>
-  <div class="soft reveal">
-    {resume.softSkills.map((s) => <div><h3>{s.name}</h3><p>{s.description}</p></div>)}
-  </div>
-  <div class="skills" style="margin-top:16px">
-    {resume.skills.map((s) => <div class="surface reveal"><span class="label">{s.name}</span><p>{s.keywords.map((k) => <span class="chip">{k}</span>)}</p></div>)}
   </div>
 </section>
 

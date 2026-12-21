@@ -23,6 +23,8 @@ export const profileSchema = z.object({
   summary: text,
   location: z.object({ city: text, countryCode: z.string().length(2), region: z.string().default('') }),
   stats: z.array(z.object({ value: text, label: text })).max(4),
+  /** What clients and teams hire me for, shown on the homepage. */
+  services: z.array(z.object({ title: text, text })).max(6).default([]),
   /** "How I work" steps on the homepage, in order. */
   process: z.array(z.object({ title: text, text })).max(6).default([]),
   /** Client questions on the homepage. No prices or rates: content tests block money amounts. */
@@ -148,6 +150,8 @@ export const credentialSchema = z.object({
   date,
   url,
   summary: z.string().default(''),
+  /** Listed on the CV; turn off for courses unrelated to iOS work. */
+  onCv: z.boolean().default(true),
 });
 
 export const writingSchema = z.object({

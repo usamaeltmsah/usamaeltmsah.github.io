@@ -43,7 +43,7 @@ const content: Content = {
     name: 'Ada', label: 'iOS Developer', headline: 'Hi', image: '', email: 'a@b.co', phone: '', url: 'https://example.com/',
     availability: '', summary: 'Summary', location: { city: 'Cairo', countryCode: 'EG', region: '' },
     stats: [{ value: '1', label: 'stat' }], profiles: [],
-    process: [{ title: 'Scope', text: 'Plan.' }], faq: [{ question: 'Q?', answer: 'A.' }],
+    services: [{ title: 'App rescue', text: 'Fix crashes.' }], process: [{ title: 'Scope', text: 'Plan.' }], faq: [{ question: 'Q?', answer: 'A.' }],
   },
   skills: { technical: [{ name: 'UI', keywords: ['SwiftUI'] }], soft: [{ name: 'Ownership', description: 'x' }], languages: [], interests: [] },
   experience: [job('old', 'Old Co', 'Full-time', '2019-01', '2020-01'), job('market', 'Upwork', 'Freelance', '2022-01', '')],
@@ -62,9 +62,9 @@ const content: Content = {
     { id: 'kind', quote: 'Kind words.', order: 2, source: 'LinkedIn', author: 'Former manager', context: '', date: '', rating: 0, url: '', project: '', experience: '', onCv: false },
   ],
   credentials: [
-    { kind: 'Certificate', name: 'Old cert', issuer: 'X', date: '2020-01', url: '', summary: '' },
-    { kind: 'Award', name: 'Top', issuer: 'Upwork', date: '', url: '', summary: 'great' },
-    { kind: 'Certificate', name: 'New cert', issuer: 'Y', date: '2022-01', url: '', summary: '' },
+    { kind: 'Certificate', name: 'Old cert', issuer: 'X', date: '2020-01', url: '', summary: '', onCv: true },
+    { kind: 'Award', name: 'Top', issuer: 'Upwork', date: '', url: '', summary: 'great', onCv: true },
+    { kind: 'Certificate', name: 'New cert', issuer: 'Y', date: '2022-01', url: '', summary: '', onCv: true },
   ],
   writing: [],
 };
@@ -131,6 +131,8 @@ describe('toJsonResume', () => {
   it('drops presentation-only fields', () => {
     expect(json).not.toHaveProperty('stats');
     expect(json).not.toHaveProperty('process');
+    expect(json).not.toHaveProperty('services');
+    for (const c of json.certificates) expect(c).not.toHaveProperty('onCv');
     expect(json).not.toHaveProperty('faq');
     expect(json.projects[0]).not.toHaveProperty('featured');
     expect(json.projects[0]).not.toHaveProperty('color');

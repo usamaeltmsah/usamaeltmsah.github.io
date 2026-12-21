@@ -23,7 +23,7 @@ const projects = resume.projects.filter((p) => p.onCv);
 const activities = resume.activities.slice(0, 2);
 const yearOf = (d: string) => d.slice(0, 4);
 // Certificates grouped by issuer: one line per issuer instead of one per course keeps the CV at two pages.
-const certsByIssuer = [...Map.groupBy(resume.certificates, (c) => c.issuer)];
+const certsByIssuer = [...Map.groupBy(resume.certificates.filter((c) => c.onCv), (c) => c.issuer)];
 const plain = plainText;
 ---
 <!doctype html>
