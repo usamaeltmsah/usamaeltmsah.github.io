@@ -8,8 +8,6 @@ const input = (over: Partial<PeriodInput> = {}): PeriodInput => ({
   label: 'Last 7 days',
   start: new Date('2026-11-23T08:00:00Z'),
   end: new Date('2026-11-30T08:41:00Z'),
-  total: 130,
-  totalEvents: 30,
   hits: [
     { path: '/', event: false, count: 80 },
     { path: '/cv', event: false, count: 12 },
@@ -46,6 +44,11 @@ describe('summarize', () => {
     expect(s).toMatchObject({ start: '2026-11-23', end: '2026-11-30', visitors: 100, cvViews: 15, cvDownloads: 4 });
   });
 
+  it('counts a visitor whenever a page row exists, so visitors and top pages never disagree', () => {
+    const one = summarize(input({ hits: [{ path: '/chess', event: false, count: 1 }, { path: 'time-30s-chess', event: true, count: 1 }] }));
+    expect(one).toMatchObject({ visitors: 1, topPages: [{ name: '/chess', count: 1 }] });
+  });
+
   it('sums contact clicks, leaving out non-contact links such as GitHub', () => {
     expect(s.contacts).toBe(5);
     expect(s.contactClicks).toEqual([{ name: 'outbound-upwork', count: 3 }, { name: 'contact-email', count: 2 }]);
@@ -80,7 +83,7 @@ describe('summarize', () => {
   });
 
   it('handles a period with no traffic', () => {
-    const empty = summarize(input({ total: 0, totalEvents: 0, hits: [], referrers: [], countries: [] }));
+    const empty = summarize(input({ hits: [], referrers: [], countries: [] }));
     expect(empty).toMatchObject({ visitors: 0, cvViews: 0, cvDownloads: 0, contacts: 0, sections: [], topPages: [], averageTimeOnPage: '', visitLengths: [] });
   });
 
@@ -106,7 +109,7 @@ describe('trends', () => {
   });
 
   const now = summarize(input());
-  const before = summarize(input({ total: 60, totalEvents: 10, hits: [{ path: '/', event: false, count: 40 }, { path: 'visit-0-10s', event: true, count: 4 }] }));
+  const before = summarize(input({ hits: [{ path: '/', event: false, count: 50 }, { path: 'visit-0-10s', event: true, count: 4 }] }));
 
   it('describes the change in average time on a page', () => {
     expect(timeChange(now, before)).toBe('+21s (was 5s)');

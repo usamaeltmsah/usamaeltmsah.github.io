@@ -65,17 +65,15 @@ const periods = [];
 for (const { label, days } of PERIODS) {
   const { start, end } = periodRange(now, days);
   const range = { start: start.toISOString(), end: end.toISOString() };
-  const total = await api<{ total: number; total_events: number }>('/stats/total', range, { total: 0, total_events: 0 });
   const current = summarize({
-    label, start, end, total: total.total, totalEvents: total.total_events,
+    label, start, end,
     hits: await allHits(range), ownHost, referrers: await rows('toprefs', range), countries: await rows('locations', range),
   });
   // The same length of time just before, for the trend figures.
   const prev = periodRange(start, days);
   const prevRange = { start: prev.start.toISOString(), end: prev.end.toISOString() };
-  const prevTotal = await api<{ total: number; total_events: number }>('/stats/total', prevRange, { total: 0, total_events: 0 });
   const previous = summarize({
-    label, ...prev, total: prevTotal.total, totalEvents: prevTotal.total_events,
+    label, ...prev,
     hits: await allHits(prevRange), ownHost, referrers: [], countries: [],
   });
   periods.push(withTrends(current, previous));

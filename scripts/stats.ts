@@ -11,9 +11,6 @@ export interface PeriodInput {
   label: string;
   start: Date;
   end: Date;
-  /** `total` and `total_events` from GET /stats/total. */
-  total: number;
-  totalEvents: number;
   hits: Hit[];
   /** The site's own host; links between its pages aren't referrers. */
   ownHost: string;
@@ -58,7 +55,8 @@ export function summarize(p: PeriodInput): StatPeriod {
     label: p.label,
     start: day(p.start),
     end: day(p.end),
-    visitors: Math.max(0, p.total - p.totalEvents),
+    // Summed from the page rows: /stats/total can disagree with them on small numbers.
+    visitors: pages.reduce((n, h) => n + h.count, 0),
     cvViews: pages.filter((h) => CV_PATHS.includes(bare(h.path))).reduce((n, h) => n + h.count, 0),
     cvDownloads: events.get('download-cv') ?? 0,
     contacts: contactClicks.reduce((n, r) => n + r.count, 0),
