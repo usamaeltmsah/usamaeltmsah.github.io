@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T11:46:34Z",
+  "updated": "2026-12-26T11:15:04Z",
   "dashboard": "https://usamaeltmsah.goatcounter.com",
   "shareLinks": [
     {
@@ -46,139 +46,24 @@
   "periods": [
     {
       "label": "Last 7 days",
-      "start": "2026-12-18",
-      "end": "2026-12-25",
-      "visitors": 2,
+      "start": "2026-12-19",
+      "end": "2026-12-26",
+      "visitors": 0,
       "cvViews": 0,
       "cvDownloads": 0,
       "contacts": 0,
-      "averageTimeOnPage": "1m 58s",
-      "averageTimeOnPageSeconds": 118,
-      "pageViewsTimed": 7,
-      "visitLengths": [
-        {
-          "name": "0-10s",
-          "count": 2,
-          "percent": 28.6
-        },
-        {
-          "name": "10-30s",
-          "count": 1,
-          "percent": 14.3
-        },
-        {
-          "name": "30-60s",
-          "count": 1,
-          "percent": 14.3
-        },
-        {
-          "name": "1-2m",
-          "count": 1,
-          "percent": 14.3
-        },
-        {
-          "name": "2-5m",
-          "count": 1,
-          "percent": 14.3
-        },
-        {
-          "name": "5-10m",
-          "count": 1,
-          "percent": 14.3
-        }
-      ],
-      "visitorsChange": "+100% (was 1)",
+      "averageTimeOnPage": "",
+      "averageTimeOnPageSeconds": 0,
+      "pageViewsTimed": 0,
+      "visitLengths": [],
+      "visitorsChange": "-100% (was 1)",
       "cvViewsChange": "no change",
       "cvDownloadsChange": "no change",
       "contactsChange": "no change",
-      "averageTimeChange": "+1m 10s (was 48s)",
-      "topPages": [
-        {
-          "name": "/",
-          "count": 2
-        }
-      ],
-      "sections": [
-        {
-          "name": "about",
-          "count": 2,
-          "percent": 100
-        },
-        {
-          "name": "work",
-          "count": 2,
-          "percent": 100
-        },
-        {
-          "name": "activities",
-          "count": 1,
-          "percent": 50
-        },
-        {
-          "name": "contact",
-          "count": 1,
-          "percent": 50
-        },
-        {
-          "name": "experience",
-          "count": 1,
-          "percent": 50
-        },
-        {
-          "name": "faq",
-          "count": 1,
-          "percent": 50
-        },
-        {
-          "name": "feedback",
-          "count": 1,
-          "percent": 50
-        },
-        {
-          "name": "process",
-          "count": 1,
-          "percent": 50
-        },
-        {
-          "name": "resume",
-          "count": 1,
-          "percent": 50
-        },
-        {
-          "name": "services",
-          "count": 1,
-          "percent": 50
-        },
-        {
-          "name": "skills",
-          "count": 1,
-          "percent": 50
-        },
-        {
-          "name": "volunteering",
-          "count": 1,
-          "percent": 50
-        },
-        {
-          "name": "writing",
-          "count": 1,
-          "percent": 50
-        }
-      ],
-      "readingTime": [
-        {
-          "name": "time-30s-home",
-          "count": 2
-        },
-        {
-          "name": "time-2m-home",
-          "count": 1
-        },
-        {
-          "name": "time-5m-home",
-          "count": 1
-        }
-      ],
+      "averageTimeChange": "",
+      "topPages": [],
+      "sections": [],
+      "readingTime": [],
       "contactClicks": [],
       "referrers": [
         {
@@ -195,8 +80,8 @@
     },
     {
       "label": "Last 30 days",
-      "start": "2026-11-25",
-      "end": "2026-12-25",
+      "start": "2026-11-26",
+      "end": "2026-12-26",
       "visitors": 3,
       "cvViews": 0,
       "cvDownloads": 0,
